@@ -26,8 +26,8 @@ export const profile: Profile = {
   github: 'https://github.com/Varunbp06',
   githubHandle: 'github.com/Varunbp06',
   photo: '/varun-bp.jpg',
-  resume: '/Varun%20BP%20Engg%20Resume.pdf',
-  resumeFileName: 'Varun BP Engg Resume.pdf',
+  resume: '/Varun_B_P_Fresher_Resume.pdf',
+  resumeFileName: 'Varun_B_P_Fresher_Resume.pdf',
   summary:
     'Software Engineer and Full Stack Developer with hands-on experience building production-grade web applications, REST APIs and AI-powered platforms. Proficient in React.js, Flask, Python, JavaScript and MySQL, with a strong foundation in software engineering principles, database design and the full SDLC. Experienced in integrating AI capabilities through API-driven architectures, building normalized database schemas, and shipping maintainable, well-documented code.',
   summaryDeep:

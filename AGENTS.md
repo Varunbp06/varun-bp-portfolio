@@ -21,7 +21,8 @@ Keep this file updated when architecture, data or conventions change.
 All personal content — name, positioning, projects, links, education,
 certifications, achievements, contact — is real and traceable to one of:
 
-1. `public/Varun BP Engg Resume.pdf` (the E-drive resume, copied byte-for-byte),
+1. `public/Varun_B_P_Fresher_Resume.pdf` (the fresher resume from Downloads, copied byte-for-byte),
+2. `public/Varun BP Engg Resume.pdf` (the older engineering resume, kept as backup),
 2. Varun's own repositories / live deployments (`github.com/Varunbp06`,
    `*.vercel.app` builds owned by him),
 3. the previous portfolio source (`Varunbp06/varun-portfolio`,

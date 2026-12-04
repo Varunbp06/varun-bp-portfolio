@@ -47,4 +47,11 @@ export const capabilities: Capability[] = [
       'Normalized relational schemas, aggregation pushed to the server, and healthcare data standards (FHIR R4, OMOP CDM) where interoperability matters.',
     tags: ['MySQL', 'PostgreSQL', 'FHIR R4', 'OMOP CDM'],
   },
+  {
+    number: '07',
+    title: 'Deployment & DevOps',
+    description:
+      'Shipping full-stack applications to production with Vercel CLI for frontend deployments, environment configuration, and preview URLs — plus Docker containers for backend services.',
+    tags: ['Vercel CLI', 'Docker', 'CI/CD', 'Environment config', 'Preview deployments'],
+  },
 ];

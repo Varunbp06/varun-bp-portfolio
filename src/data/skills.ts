@@ -61,7 +61,7 @@ export const skillGroups: SkillGroup[] = [
   {
     category: 'Tools & Infrastructure',
     summary: 'Shipping, testing and deployment workflow',
-    items: ['Git', 'GitHub', 'Docker', 'Postman', 'VS Code', 'Linux', 'CI/CD', 'Cloud Deployment'],
+    items: ['Git', 'GitHub', 'Docker', 'Postman', 'VS Code', 'Linux', 'CI/CD', 'Cloud Deployment', 'Vercel CLI'],
   },
   {
     category: 'Fundamentals',
