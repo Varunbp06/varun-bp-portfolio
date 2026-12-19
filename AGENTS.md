@@ -28,8 +28,10 @@ certifications, achievements, contact — is real and traceable to one of:
 3. the previous portfolio source (`Varunbp06/varun-portfolio`,
    `src/data/portfolioData.js`) for the earlier full-stack projects,
    education detail, certifications and achievements,
-4. current role details supplied by Varun: Software Engineer at CRE Spacez
-   (Dec 2026 – Present), working with ERPNext and Frappe.
+4. current role details supplied by Varun: Software Engineer at CRE Spacez India
+   (Dec 2026 – Present), working with ERPNext, Frappe, WordPress and web
+   management; Agentic AI and Prompt Engineering are personal interests and
+   project experience, not CRE Spacez job duties.
 
 **Never invent** a metric, client, employer, credential, project, screenshot,
 repository or URL. Every external link in `src/data/` was HTTP-verified; if you

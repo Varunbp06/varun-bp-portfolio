@@ -65,7 +65,7 @@ export default function About() {
           {[
             {
               key: 'Now',
-              value: `Software Engineer at ${profile.company} — ERPNext & Frappe`,
+              value: `Software Engineer at ${profile.company} — ERPNext, Frappe & WordPress`,
             },
             { key: 'Focus', value: `${profile.focus} · Python · Full-stack` },
             { key: 'Education', value: 'B.E. AI & Data Science, VTU — 2026' },

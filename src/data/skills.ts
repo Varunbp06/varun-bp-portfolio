@@ -13,8 +13,13 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'ERPNext & Frappe',
-    summary: 'Business application work and workflow focus',
+    summary: 'ERP development work at CRE Spacez India',
     items: ['ERPNext', 'Frappe Framework', 'Workflow Automation'],
+  },
+  {
+    category: 'WordPress & Web Management',
+    summary: 'Website work and day-to-day web management at CRE Spacez India',
+    items: ['WordPress', 'Web Management', 'Content Updates', 'Site Maintenance', 'HTML5', 'CSS3'],
   },
   {
     category: 'Frontend',
@@ -33,7 +38,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'AI & Generative AI',
-    summary: 'LLM applications, retrieval pipelines and agent workflows',
+    summary: 'Personal project and self-learning stack: LLM applications, prompt design and agent workflows',
     items: [
       'Prompt Engineering',
       'AI Application Development',

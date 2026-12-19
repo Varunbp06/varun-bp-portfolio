@@ -1,8 +1,9 @@
 # Varun B P — Portfolio
 
 Cinematic single-page developer portfolio for **Varun B P** — Software Engineer
-at CRE Spacez working with ERPNext and Frappe, with a B.E. in AI & Data Science
-and project experience across full-stack development and AI. Dark editorial
+at CRE Spacez India working with ERPNext, Frappe, WordPress and web management,
+with a B.E. in AI & Data Science and personal project experience across
+full-stack development and AI. Dark editorial
 design system with a magnetic portrait, a scroll-driven preview reel,
 sticky-stacking project cards and honest, source-verified content.
 

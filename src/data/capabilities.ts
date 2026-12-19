@@ -9,15 +9,15 @@ export const capabilities: Capability[] = [
     number: '01',
     title: 'ERPNext & Frappe Development',
     description:
-      'Business application work with ERPNext and Frappe, focused on practical workflows and maintainable customization.',
+      'ERP development work with ERPNext and Frappe at CRE Spacez India, focused on practical business applications and workflows.',
     tags: ['ERPNext', 'Frappe Framework', 'Python', 'JavaScript', 'SQL'],
   },
   {
     number: '02',
-    title: 'AI Application Development',
+    title: 'WordPress & Web Management',
     description:
-      'End-to-end AI project work: retrieval pipelines, streaming chat interfaces, evaluation surfaces and the guardrails that keep them usable.',
-    tags: ['RAG', 'LLM apps', 'Vector search', 'Evaluation'],
+      'WordPress website work and day-to-day web management at CRE Spacez India — website development, content updates and practical site maintenance.',
+    tags: ['WordPress', 'Web Management', 'Content Updates', 'Site Maintenance', 'HTML', 'CSS'],
   },
   {
     number: '03',
@@ -28,31 +28,31 @@ export const capabilities: Capability[] = [
   },
   {
     number: '04',
-    title: 'Agentic RAG Systems',
-    description:
-      'Ingestion, chunking and indexing pipelines wired to multi-agent workflows with tool use — document, website and knowledge-base driven retrieval.',
-    tags: ['LangGraph', 'MCP', 'Qdrant', 'Chroma/Milvus', 'Redis'],
-  },
-  {
-    number: '05',
     title: 'API & Backend Engineering',
     description:
       'REST APIs with consistent JSON contracts and HTTP semantics, authentication, RBAC, input sanitisation and SSRF-hardened integration layers.',
     tags: ['REST', 'SQLAlchemy', 'JWT', 'RBAC', 'SSRF protection'],
   },
   {
+    number: '05',
+    title: 'Agentic AI & Prompt Engineering',
+    description:
+      'Personal project and self-learning work exploring AI agents, prompt design, generative AI and LLM applications for practical workflows.',
+    tags: ['Agentic AI', 'Prompt Engineering', 'Generative AI', 'LLM apps', 'AI Agents'],
+  },
+  {
     number: '06',
+    title: 'Agentic RAG Systems',
+    description:
+      'Ingestion, chunking and indexing pipelines wired to multi-agent workflows with tool use — document, website and knowledge-base driven retrieval.',
+    tags: ['LangGraph', 'MCP', 'Qdrant', 'Chroma/Milvus', 'Redis'],
+  },
+  {
+    number: '07',
     title: 'Machine Learning & Explainability',
     description:
       'Model training, evaluation and explanation in PyTorch and gradient-boosted stacks, with SHAP-based explanations that make predictions auditable.',
     tags: ['PyTorch', 'XGBoost', 'CatBoost', 'SHAP', 'Model evaluation'],
-  },
-  {
-    number: '07',
-    title: 'Data & Knowledge Systems',
-    description:
-      'Normalized relational schemas, aggregation pushed to the server, and healthcare data standards (FHIR R4, OMOP CDM) where interoperability matters.',
-    tags: ['MySQL', 'PostgreSQL', 'FHIR R4', 'OMOP CDM'],
   },
   {
     number: '08',

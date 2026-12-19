@@ -85,7 +85,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
               {profile.name}
             </span>
             <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-white/40 sm:block">
-              Software Engineer · ERPNext & Frappe · AI
+              Software Engineer · ERPNext · WordPress · Web
             </span>
           </a>
 
