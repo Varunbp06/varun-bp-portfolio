@@ -7,20 +7,20 @@ import type { Language, NavItem, Profile, SocialLink, Stat } from './types';
  */
 export const profile: Profile = {
   name: 'Varun B P',
-  title: 'Software Engineer | Full Stack Developer | AI Developer',
+  title: 'Software Engineer at CRE Spacez | ERPNext & Frappe | AI & Data Science',
   roles: [
     'Software Engineer',
+    'ERPNext & Frappe',
+    'Python Developer',
     'Full Stack Developer',
-    'AI Developer',
-    'Agentic RAG Systems',
-    'LLM Integrations',
-    'Explainable AI',
+    'AI & Agentic AI',
+    'Prompt Engineering',
   ],
   phone: '+91-9902354121',
   email: 'varunbpvarunbp@gmail.com',
   // wa.me deep link derived from the verified phone number above.
   whatsapp: 'https://wa.me/919902354121',
-  location: 'Nelamangala, Karnataka, India',
+  location: 'Bengaluru, Karnataka, India',
   linkedin: 'https://linkedin.com/in/varunbp09',
   linkedinHandle: 'linkedin.com/in/varunbp09',
   github: 'https://github.com/Varunbp06',
@@ -29,16 +29,19 @@ export const profile: Profile = {
   resume: '/Varun_B_P_Fresher_Resume.pdf',
   resumeFileName: 'Varun_B_P_Fresher_Resume.pdf',
   summary:
-    'Software Engineer and Full Stack Developer with hands-on experience building production-grade web applications, REST APIs and AI-powered platforms. Proficient in React.js, Flask, Python, JavaScript and MySQL, with a strong foundation in software engineering principles, database design and the full SDLC. Experienced in integrating AI capabilities through API-driven architectures, building normalized database schemas, and shipping maintainable, well-documented code.',
+    'Software Engineer at CRE Spacez, working with ERPNext and Frappe. I hold a B.E. in Artificial Intelligence & Data Science from VTU and have hands-on project experience building full-stack web applications, REST APIs and AI-powered platforms. I work with Python, JavaScript, SQL and React.js, with an interest in workflow automation and practical AI systems.',
   summaryDeep:
-    'Beyond the web stack, I build end-to-end AI systems: Machine Learning model training and evaluation in PyTorch, Agentic Retrieval-Augmented Generation pipelines and LLM applications — wired across FastAPI/PostgreSQL backends and React/Next.js frontends, with Docker and Git tying deployment together. I focus on Generative AI, multi-agent architectures and explainable ML, with a bias toward systems that are secure, well-tested and built to run in production, not just in a notebook.',
-  quote: 'Building intelligent systems that are explainable, reliable, and production-ready.',
-  openToWork: 'Open to Work — Software Engineering & AI roles',
+    'Across personal projects, I have explored retrieval-augmented generation, LLM integrations and AI agents with FastAPI, PostgreSQL, React and Next.js. I care about clear architecture, maintainable code and explaining the trade-offs behind what I build — and I use projects like Aurevia Health AI, NexaMind AI and Aurelia AI to keep learning by shipping.',
+  quote: 'Building practical software that is clear, reliable, and useful.',
+  company: 'CRE Spacez',
+  statusLine: 'Software Engineer at CRE Spacez',
+  focus: 'ERPNext & Frappe · AI Agents',
 };
 
 /** Primary section flow. Order here drives the navbar, palette and page. */
 export const navItems: NavItem[] = [
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'capabilities', label: 'Capabilities' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
@@ -77,15 +80,15 @@ export const socials: SocialLink[] = [
 
 export const stats: Stat[] = [
   {
-    value: '3+',
-    label: 'Production AI Platforms',
-    description: 'Shipped, deployed and live as full-stack applications',
+    value: '3',
+    label: 'Featured AI Projects',
+    description: 'Live full-stack demos with source code on GitHub',
   },
   {
-    // Derived from the credential data so it can never drift out of sync.
-    value: String(credentialCounts.earned + credentialCounts.completed + credentialCounts.open),
-    label: 'Credentials & Courses',
-    description: 'Certificates in hand plus resume-verified completed courses',
+    // Count only credentials that are earned or marked completed.
+    value: String(credentialCounts.earned + credentialCounts.completed),
+    label: 'Certificates & Courses',
+    description: 'Completed credentials and courses only',
   },
   {
     value: '4',
@@ -104,6 +107,6 @@ export const languages: Language[] = [
 /** Fact chips shown in the hero — each traceable to the resume/source data. */
 export const heroFacts: string[] = [
   'B.E. AI & Data Science · VTU',
-  'Karnataka, India',
-  '3 production platforms live',
+  'Bengaluru, India',
+  'Software Engineer at CRE Spacez',
 ];

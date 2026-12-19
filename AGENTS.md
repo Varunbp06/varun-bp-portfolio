@@ -13,12 +13,12 @@ Keep this file updated when architecture, data or conventions change.
   sticky stacking, transforms and motion (deliberate, for performance).
 - **Entry:** `index.html` → `src/main.tsx` → `src/App.tsx`.
 - **One page, anchored sections, in this order:** `#home` (hero) → marquee →
-  `#about` → `#capabilities` → `#projects` → `#skills` → `#education` →
-  `#certifications` → `#achievements` → `#contact` → footer.
+  `#about` → `#experience` → `#capabilities` → `#projects` → `#skills` →
+  `#education` → `#certifications` → `#achievements` → `#contact` → footer.
 
 ## Source-of-truth rule (unchanged, and important)
 
-All personal content — name, positioning, projects, links, education,
+All personal content — name, positioning, experience, projects, links, education,
 certifications, achievements, contact — is real and traceable to one of:
 
 1. `public/Varun_B_P_Fresher_Resume.pdf` (the fresher resume from Downloads, copied byte-for-byte),
@@ -27,7 +27,9 @@ certifications, achievements, contact — is real and traceable to one of:
    `*.vercel.app` builds owned by him),
 3. the previous portfolio source (`Varunbp06/varun-portfolio`,
    `src/data/portfolioData.js`) for the earlier full-stack projects,
-   education detail, certifications and achievements.
+   education detail, certifications and achievements,
+4. current role details supplied by Varun: Software Engineer at CRE Spacez
+   (Dec 2026 – Present), working with ERPNext and Frappe.
 
 **Never invent** a metric, client, employer, credential, project, screenshot,
 repository or URL. Every external link in `src/data/` was HTTP-verified; if you
@@ -47,7 +49,7 @@ node qa-check.mjs   # headless-Chrome QA against http://127.0.0.1:4175/
                     # (without --host, Vite may bind IPv6-only and QA sees an empty page)
 ```
 
-`qa-check.mjs` drives real Chrome over CDP and asserts: the nine sections
+`qa-check.mjs` drives real Chrome over CDP and asserts: the ten sections
 exist, no broken in-page anchors, one `<h1>` with the real name, safe external
 links, the resume file resolves, the portrait loads, three sticky project cards
 with the real GitHub repos, three live demo links, the marquee media budget,
@@ -68,8 +70,9 @@ src/
     layout/               Navbar, Footer, ProgressBar, ScrollToTop, CommandPalette
     ui/                   FadeIn, Magnet, AnimatedText, Marquee, ContactButton,
                           ProjectButton, SectionHeading, SocialIcon
-    sections/             Hero, About, Capabilities, Projects (+ProjectVisual),
-                          Skills, Education, Certifications, Achievements, Contact
+    sections/             Hero, About, Experience, Capabilities, Projects
+                          (+ProjectVisual), Skills, Education, Certifications,
+                          Achievements, Contact
 ```
 
 Content is **never** hardcoded in a component — components render from

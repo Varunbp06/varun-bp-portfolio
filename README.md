@@ -1,9 +1,10 @@
 # Varun B P — Portfolio
 
-Cinematic single-page developer portfolio for **Varun B P** — Software Engineer,
-Full Stack Developer and AI Developer. Dark editorial design system with a
-magnetic portrait, a scroll-driven preview reel, sticky-stacking project cards
-and honest, source-verified content.
+Cinematic single-page developer portfolio for **Varun B P** — Software Engineer
+at CRE Spacez working with ERPNext and Frappe, with a B.E. in AI & Data Science
+and project experience across full-stack development and AI. Dark editorial
+design system with a magnetic portrait, a scroll-driven preview reel,
+sticky-stacking project cards and honest, source-verified content.
 
 **Live:** <https://varunbp.vercel.app/> · **Mirror:** <https://varunbp-portfolio.vercel.app/>
 
@@ -38,9 +39,10 @@ overflow at nine widths, reduced-motion parity and a clean console.
 
 ## Content
 
-All copy and links live in `src/data/` (`projects.ts`, `certifications.ts`,
-`education.ts`, `skills.ts`, `achievements.ts`, `capabilities.ts`, `profile.ts`)
-and are typed by `src/data/types.ts`. Nothing is hardcoded in a component.
+All copy and links live in `src/data/` (`profile.ts`, `experience.ts`,
+`projects.ts`, `certifications.ts`, `education.ts`, `skills.ts`,
+`achievements.ts`, `capabilities.ts`) and are typed by `src/data/types.ts`.
+Nothing is hardcoded in a component.
 
 Content is traceable to the resume (`public/Varun BP Engg Resume.pdf`) and to
 Varun's own repositories and deployments. Credentials are labelled honestly:

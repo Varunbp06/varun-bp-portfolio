@@ -124,7 +124,7 @@ async function main() {
   // ---------------- Structure ----------------
   console.log('\n▸ Structure');
   const structure = await evaluate(`(() => {
-    const ids = ['home','about','capabilities','projects','skills','education','certifications','achievements','contact'];
+    const ids = ['home','about','experience','capabilities','projects','skills','education','certifications','achievements','contact'];
     const missing = ids.filter((id) => !document.getElementById(id));
     const anchors = [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href'));
     const brokenAnchors = [...new Set(anchors)].filter((href) => href.length > 1 && !document.querySelector(href));
@@ -149,10 +149,10 @@ async function main() {
     return Object.entries(counts).filter(([, n]) => n > 1).map(([id]) => id);
   })()`);
   check('no duplicate element ids', duplicateIds.length === 0, duplicateIds.join(', '));
-  check('all nine sections present', structure.missing.length === 0, structure.missing.join(', '));
+  check('all ten sections present', structure.missing.length === 0, structure.missing.join(', '));
   check('no broken in-page anchors', structure.brokenAnchors.length === 0, structure.brokenAnchors.join(', '));
   check('no empty "#" anchors', structure.emptyAnchors === 0, `${structure.emptyAnchors} found`);
-  check('desktop nav has 8 links', structure.navLinks === 8, `found ${structure.navLinks}`);
+  check('desktop nav has 9 links', structure.navLinks === 9, `found ${structure.navLinks}`);
   check('exactly one <h1>', structure.h1s.length === 1, JSON.stringify(structure.h1s));
   check('h1 shows the real name', (structure.h1s[0] || '').includes('Varun B P'), structure.h1s[0]);
   check('all external links open safely', structure.badExternal.length === 0, JSON.stringify(structure.badExternal.slice(0, 3)));

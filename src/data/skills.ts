@@ -12,6 +12,11 @@ export const skillGroups: SkillGroup[] = [
     items: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
   },
   {
+    category: 'ERPNext & Frappe',
+    summary: 'Business application work and workflow focus',
+    items: ['ERPNext', 'Frappe Framework', 'Workflow Automation'],
+  },
+  {
     category: 'Frontend',
     summary: 'Interfaces for dashboards, chat products and marketing pages',
     items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],

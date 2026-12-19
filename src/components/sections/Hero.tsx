@@ -56,7 +56,7 @@ export default function Hero() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
               <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
-                Open to Work
+                {profile.statusLine}
               </span>
             </span>
             <span className="label-xs">{profile.location}</span>
@@ -215,12 +215,14 @@ export default function Hero() {
               <div className="absolute -left-4 bottom-6 hidden rounded-2xl border border-white/12 bg-[#111]/95 px-4 py-3 sm:block">
                 <p className="label-xs">Focus</p>
                 <p className="mt-1 text-xs font-medium text-white/80">
-                  Agentic RAG · LLM apps
+                  {profile.focus}
                 </p>
               </div>
               <div className="animate-soft-float absolute -right-3 top-8 hidden rounded-2xl border border-white/12 bg-[#111]/95 px-4 py-3 sm:block">
                 <p className="label-xs">Based in</p>
-                <p className="mt-1 text-xs font-medium text-white/80">Karnataka, India</p>
+                <p className="mt-1 text-xs font-medium text-white/80">
+                  {profile.location.split(',')[0]}
+                </p>
               </div>
             </div>
           </Magnet>

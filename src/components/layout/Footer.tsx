@@ -13,7 +13,7 @@ export default function Footer() {
             <p className="text-2xl font-semibold tracking-tight text-white">{profile.name}</p>
             <p className="mt-2 text-sm text-white/50">{profile.title}</p>
             <p className="mt-4 text-xs leading-relaxed text-white/40">
-              {profile.location} · {profile.openToWork}
+              {profile.location} · {profile.statusLine}
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 import type { Project } from './types';
 
 /**
- * Featured projects — the three production platforms.
+ * Featured projects — the three deployed full-stack AI projects.
  * Every GitHub URL, live URL and technical claim below was verified against
  * Varun's own repositories and deployments (HTTP 200 checked Oct 2026).
  */

@@ -85,7 +85,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
               {profile.name}
             </span>
             <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-white/40 sm:block">
-              Software Engineer · Full Stack · AI
+              Software Engineer · ERPNext & Frappe · AI
             </span>
           </a>
 
@@ -121,7 +121,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
               <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/60">
-                Open to Work
+                {profile.company}
               </span>
             </span>
 
@@ -132,8 +132,8 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
               aria-label="Open command palette"
             >
               <Icon name="search" className="text-sm" />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="ml-1 hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-white/45 xl:inline">
+              <span className="hidden 2xl:inline">Search</span>
+              <kbd className="ml-1 hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-white/45 2xl:inline">
                 ⌘K
               </kbd>
             </button>
@@ -227,7 +227,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                     <Icon name="linkedin" /> LinkedIn
                   </a>
                 </div>
-                <p className="mt-8 text-xs text-white/40">{profile.openToWork}</p>
+                <p className="mt-8 text-xs text-white/40">{profile.statusLine}</p>
               </nav>
             </div>,
             document.body,

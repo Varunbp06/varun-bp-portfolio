@@ -231,7 +231,7 @@ export default function Projects() {
               Featured projects<span className="text-white/25">.</span>
             </>
           }
-          subtitle="Three production platforms, each deployed and open on GitHub. Every claim below traces back to the repository."
+          subtitle="Three full-stack AI projects, each deployed as a live demo and open on GitHub. Every claim below traces back to the repository."
         />
       </div>
 

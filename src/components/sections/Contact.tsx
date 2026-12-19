@@ -148,7 +148,7 @@ export default function Contact() {
               Let&apos;s build something<span className="text-white/25">.</span>
             </>
           }
-          subtitle="Open to Software Engineering and Full Stack / AI Developer roles, and to interesting collaborations."
+          subtitle="Let's connect about software engineering, ERPNext & Frappe, AI projects or collaboration."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">

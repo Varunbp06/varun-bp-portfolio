@@ -35,7 +35,9 @@ export interface Profile {
   summary: string;
   summaryDeep: string;
   quote: string;
-  openToWork: string;
+  company: string;
+  statusLine: string;
+  focus: string;
 }
 
 export interface Stat {
@@ -55,6 +57,16 @@ export interface SkillGroup {
   category: string;
   summary: string;
   items: string[];
+}
+
+export interface ExperienceEntry {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  summary: string;
+  focus: string[];
+  current: boolean;
 }
 
 export interface EducationEntry {

@@ -61,10 +61,14 @@ export default function About() {
           </p>
         </FadeIn>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { key: 'Now', value: 'Final-year B.E. AI & Data Science, VTU — class of 2026' },
-            { key: 'Focus', value: 'Agentic RAG · LLM integrations · Explainable AI' },
+            {
+              key: 'Now',
+              value: `Software Engineer at ${profile.company} — ERPNext & Frappe`,
+            },
+            { key: 'Focus', value: `${profile.focus} · Python · Full-stack` },
+            { key: 'Education', value: 'B.E. AI & Data Science, VTU — 2026' },
             { key: 'Base', value: profile.location },
           ].map((card, index) => (
             <FadeIn
