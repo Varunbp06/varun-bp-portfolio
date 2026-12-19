@@ -1,45 +1,21 @@
 import type { SkillGroup } from './types';
 
 /**
- * Skill inventory. Categories and fundamentals come from the resume-backed
- * portfolio data; the AI/ML entries reflect the shipped project stack.
+ * Skill inventory. Categories reflect the shipped personal projects and
+ * technologies the user has identified in their current software role.
  * No proficiency scores are invented anywhere on the site.
  */
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'Languages',
-    summary: 'Core programming languages used across every project',
-    items: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
-  },
-  {
-    category: 'ERPNext & Frappe',
-    summary: 'Business application work and workflow focus',
-    items: ['ERPNext', 'Frappe Framework', 'Workflow Automation'],
-  },
-  {
-    category: 'Frontend',
-    summary: 'Interfaces for dashboards, chat products and marketing pages',
-    items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
-  },
-  {
-    category: 'Backend & APIs',
-    summary: 'Services, REST contracts and integration layers',
-    items: ['Flask', 'FastAPI', 'REST APIs', 'API Integration', 'SQLAlchemy', 'JWT / RBAC'],
-  },
-  {
-    category: 'Databases',
-    summary: 'Normalized schemas, aggregations and vector stores',
-    items: ['MySQL', 'PostgreSQL', 'SQLite', 'Qdrant', 'Chroma / Milvus', 'Redis'],
-  },
-  {
-    category: 'AI & Generative AI',
-    summary: 'LLM applications, retrieval pipelines and agent workflows',
+    category: 'Agentic AI & Generative AI',
+    summary: 'Prompt design, LLM applications, retrieval pipelines and agent workflows',
     items: [
       'Prompt Engineering',
-      'AI Application Development',
-      'RAG',
-      'LLM Applications',
+      'AI Agents',
       'Agentic AI',
+      'Generative AI',
+      'LLM Applications',
+      'RAG',
       'LangChain',
       'LangGraph',
       'MCP',
@@ -49,8 +25,38 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    category: 'Languages',
+    summary: 'Programming languages used across projects and software development',
+    items: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
+  },
+  {
+    category: 'ERPNext & Frappe',
+    summary: 'Enterprise business applications and workflow-focused development',
+    items: ['ERPNext', 'Frappe Framework', 'Workflow Automation'],
+  },
+  {
+    category: 'WordPress & CMS',
+    summary: 'Website content management and WordPress-based web workflows',
+    items: ['WordPress', 'CMS', 'Website Management'],
+  },
+  {
+    category: 'Frontend',
+    summary: 'Interfaces for dashboards, chat products and websites',
+    items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS'],
+  },
+  {
+    category: 'Backend & APIs',
+    summary: 'Services, REST contracts and integration layers',
+    items: ['Flask', 'FastAPI', 'REST APIs', 'API Integration', 'SQLAlchemy', 'JWT / RBAC'],
+  },
+  {
+    category: 'Databases',
+    summary: 'Relational data, application persistence and vector stores',
+    items: ['MySQL', 'PostgreSQL', 'SQLite', 'Qdrant', 'Chroma / Milvus', 'Redis'],
+  },
+  {
     category: 'Machine Learning',
-    summary: 'Training, evaluation and explanation of models',
+    summary: 'Model training, evaluation and explainability demonstrated in projects',
     items: [
       'PyTorch',
       'Scikit-learn',
@@ -65,7 +71,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Tools & Infrastructure',
-    summary: 'Shipping, testing and deployment workflow',
+    summary: 'Development, testing and deployment workflow',
     items: ['Git', 'GitHub', 'Docker', 'Postman', 'VS Code', 'Linux', 'CI/CD', 'Cloud Deployment', 'Vercel CLI'],
   },
   {
