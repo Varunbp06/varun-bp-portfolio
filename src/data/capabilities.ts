@@ -1,64 +1,72 @@
 import type { Capability } from './types';
 
 /**
- * Capabilities — current role focus plus the engineering work demonstrated
- * in the three featured projects. No proficiency scores or production claims.
+ * Capabilities — current role technologies plus engineering work demonstrated
+ * in the three featured independent projects. No proficiency scores or
+ * unsupported production claims.
  */
 export const capabilities: Capability[] = [
   {
     number: '01',
-    title: 'ERPNext & Frappe Development',
+    title: 'Prompt Engineering & Agentic AI',
     description:
-      'Business application work with ERPNext and Frappe, focused on practical workflows and maintainable customization.',
-    tags: ['ERPNext', 'Frappe Framework', 'Python', 'JavaScript', 'SQL'],
+      'Structured prompt design and hands-on exploration of AI agents, tool use and multi-agent workflows through independent AI projects.',
+    tags: ['Prompt Engineering', 'AI Agents', 'Agentic AI', 'LLMs', 'LangGraph', 'MCP'],
   },
   {
     number: '02',
-    title: 'AI Application Development',
+    title: 'ERPNext & Frappe Development',
     description:
-      'End-to-end AI project work: retrieval pipelines, streaming chat interfaces, evaluation surfaces and the guardrails that keep them usable.',
-    tags: ['RAG', 'LLM apps', 'Vector search', 'Evaluation'],
+      'Software engineering work with ERPNext and the Frappe Framework, focused on business applications, practical customization and workflow needs.',
+    tags: ['ERPNext', 'Frappe Framework', 'Python', 'JavaScript', 'SQL'],
   },
   {
     number: '03',
-    title: 'Full Stack Web Development',
+    title: 'WordPress & Website Workflows',
     description:
-      'Complete applications built across React/Next.js frontends and Python backends — from normalized database schema through to the interface.',
-    tags: ['React', 'Next.js', 'Tailwind', 'Flask', 'FastAPI'],
+      'WordPress and content-management-system experience for website-related work, alongside modern frontend development.',
+    tags: ['WordPress', 'CMS', 'HTML', 'CSS', 'Website Management'],
   },
   {
     number: '04',
-    title: 'Agentic RAG Systems',
+    title: 'Generative AI & RAG Applications',
     description:
-      'Ingestion, chunking and indexing pipelines wired to multi-agent workflows with tool use — document, website and knowledge-base driven retrieval.',
-    tags: ['LangGraph', 'MCP', 'Qdrant', 'Chroma/Milvus', 'Redis'],
+      'Independent full-stack AI projects covering document and website ingestion, retrieval pipelines, streaming chat, knowledge bases and evaluation.',
+    tags: ['RAG', 'LLM Applications', 'Vector Search', 'Evaluation'],
   },
   {
     number: '05',
-    title: 'API & Backend Engineering',
+    title: 'Full Stack Web Development',
     description:
-      'REST APIs with consistent JSON contracts and HTTP semantics, authentication, RBAC, input sanitisation and SSRF-hardened integration layers.',
-    tags: ['REST', 'SQLAlchemy', 'JWT', 'RBAC', 'SSRF protection'],
+      'End-to-end applications built across React and Next.js interfaces with Python backends, REST APIs and relational data stores.',
+    tags: ['React', 'Next.js', 'Tailwind', 'Flask', 'FastAPI', 'SQL'],
   },
   {
     number: '06',
-    title: 'Machine Learning & Explainability',
+    title: 'API & Backend Engineering',
     description:
-      'Model training, evaluation and explanation in PyTorch and gradient-boosted stacks, with SHAP-based explanations that make predictions auditable.',
-    tags: ['PyTorch', 'XGBoost', 'CatBoost', 'SHAP', 'Model evaluation'],
+      'REST APIs with consistent JSON contracts, authentication, role-based access, input validation and secure integration patterns.',
+    tags: ['REST', 'SQLAlchemy', 'JWT', 'RBAC', 'API Integration'],
   },
   {
     number: '07',
-    title: 'Data & Knowledge Systems',
+    title: 'Machine Learning & Explainability',
     description:
-      'Normalized relational schemas, aggregation pushed to the server, and healthcare data standards (FHIR R4, OMOP CDM) where interoperability matters.',
-    tags: ['MySQL', 'PostgreSQL', 'FHIR R4', 'OMOP CDM'],
+      'Model training, evaluation and explanation across classical machine-learning and deep-learning project work.',
+    tags: ['PyTorch', 'XGBoost', 'CatBoost', 'SHAP', 'Model Evaluation'],
   },
   {
     number: '08',
+    title: 'Data & Knowledge Systems',
+    description:
+      'Relational data modelling, vector retrieval and healthcare interoperability concepts used in independent projects.',
+    tags: ['MySQL', 'PostgreSQL', 'Qdrant', 'FHIR R4', 'OMOP CDM'],
+  },
+  {
+    number: '09',
     title: 'Deployment & DevOps',
     description:
-      'Deploying project applications with Vercel, configuring environment variables and preview deployments, and using Docker for backend services.',
-    tags: ['Vercel', 'Docker', 'CI/CD', 'Environment config', 'Preview deployments'],
+      'Project deployment, environment configuration, preview workflows and containerized backend development.',
+    tags: ['Vercel', 'Docker', 'CI/CD', 'Environment Configuration'],
   },
 ];
