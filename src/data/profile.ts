@@ -7,14 +7,16 @@ import type { Language, NavItem, Profile, SocialLink, Stat } from './types';
  */
 export const profile: Profile = {
   name: 'Varun B P',
-  title: 'Software Engineer at CRE Spacez | ERPNext & Frappe | AI & Data Science',
+  title: 'Software Engineer at CRE Spacez | Agentic AI & Prompt Engineering | ERPNext, Frappe & WordPress',
   roles: [
     'Software Engineer',
+    'Agentic AI & AI Agents',
+    'Prompt Engineering',
+    'Generative AI & RAG',
     'ERPNext & Frappe',
+    'WordPress & Web Development',
     'Python Developer',
     'Full Stack Developer',
-    'AI & Agentic AI',
-    'Prompt Engineering',
   ],
   phone: '+91-9902354121',
   email: 'varunbpvarunbp@gmail.com',
@@ -29,13 +31,13 @@ export const profile: Profile = {
   resume: '/Varun_B_P_Fresher_Resume.pdf',
   resumeFileName: 'Varun_B_P_Fresher_Resume.pdf',
   summary:
-    'Software Engineer at CRE Spacez, working with ERPNext and Frappe. I hold a B.E. in Artificial Intelligence & Data Science from VTU and have hands-on project experience building full-stack web applications, REST APIs and AI-powered platforms. I work with Python, JavaScript, SQL and React.js, with an interest in workflow automation and practical AI systems.',
+    'Software Engineer at CRE Spacez, working across business application and web workflows involving ERPNext, Frappe and WordPress. I hold a B.E. in Artificial Intelligence & Data Science from VTU and build full-stack applications and AI-powered projects using Python, JavaScript, SQL, React and modern backend tools. My primary technical focus is Agentic AI, AI agents and prompt engineering.',
   summaryDeep:
-    'Across personal projects, I have explored retrieval-augmented generation, LLM integrations and AI agents with FastAPI, PostgreSQL, React and Next.js. I care about clear architecture, maintainable code and explaining the trade-offs behind what I build — and I use projects like Aurevia Health AI, NexaMind AI and Aurelia AI to keep learning by shipping.',
-  quote: 'Building practical software that is clear, reliable, and useful.',
+    'My independent projects explore practical LLM applications, retrieval-augmented generation, prompt design, tool-using agents and multi-agent workflows. I have built projects including NexaMind AI, Aurelia AI and Aurevia Health AI, using technologies such as FastAPI, LangGraph, vector databases, React and Next.js. I value clear architecture, careful evaluation, maintainable code and honest documentation.',
+  quote: 'Building practical software and useful AI systems, one thoughtful iteration at a time.',
   company: 'CRE Spacez',
   statusLine: 'Software Engineer at CRE Spacez',
-  focus: 'ERPNext & Frappe · AI Agents',
+  focus: 'Agentic AI · Prompt Engineering · Software Engineering',
 };
 
 /** Primary section flow. Order here drives the navbar, palette and page. */
