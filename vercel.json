@@ -1,7 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/Varun_B_P_Fresher_Resume.pdf", "destination": "/Varun_BP_Software_Engineer.pdf", "permanent": true }
+    { "source": "/Varun_B_P_Fresher_Resume.pdf", "destination": "/Varun_BP_Software_Engineer.pdf", "permanent": true },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "varunbp-portfolio.vercel.app" }],
+      "destination": "https://varunbp.vercel.app/$1",
+      "permanent": true
+    }
   ],
   "headers": [
     {
