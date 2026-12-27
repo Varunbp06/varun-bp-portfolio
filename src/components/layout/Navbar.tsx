@@ -8,6 +8,10 @@ import { cn, scrollToSection } from '../../lib/utils';
 import Icon from '../ui/SocialIcon';
 
 const ids = navItems.map((item) => item.id);
+// PRT-08: the header keeps four primary links; the full list stays in the
+// mobile menu, footer and command palette.
+const PRIMARY_IDS = ['about', 'experience', 'projects', 'contact'];
+const primaryItems = navItems.filter((item) => PRIMARY_IDS.includes(item.id));
 
 interface NavbarProps {
   onOpenPalette: () => void;
@@ -91,7 +95,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
-              {navItems.map((item) => (
+              {primaryItems.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
@@ -115,16 +119,6 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 xl:inline-flex">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              </span>
-              <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-white/60">
-                {profile.company}
-              </span>
-            </span>
-
             <button
               type="button"
               onClick={onOpenPalette}
