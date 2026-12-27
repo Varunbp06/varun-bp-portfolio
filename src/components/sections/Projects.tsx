@@ -81,6 +81,24 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             {project.description}
           </p>
 
+          {project.origin ? (
+            <p className="text-sm font-medium text-white/70">{project.origin}</p>
+          ) : null}
+
+          {project.changes && project.changes.length > 0 ? (
+            <div>
+              <p className="label-xs mb-3">What I changed</p>
+              <ul className="flex flex-col gap-2">
+                {project.changes.map((change) => (
+                  <li key={change.commit} className="flex items-start gap-2 text-sm text-white/60">
+                    <code className="shrink-0 font-mono text-xs text-[#bbccd7]/70">{change.commit}</code>
+                    <span>{change.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           <div>
             <p className="label-xs mb-3">Engineering highlights</p>
             <ul className="flex flex-col gap-2">
@@ -180,9 +198,26 @@ function StackedCard({ project, index, total, isDesktop, onOpen }: CardProps) {
               {project.title}
             </h3>
             <p className="text-sm font-medium text-[#bbccd7]/80">{project.tagline}</p>
+            {project.origin ? (
+              <p className="text-xs font-medium text-white/65">{project.origin}</p>
+            ) : null}
             <p className="max-w-xl text-sm leading-relaxed text-white/55">
               {project.description}
             </p>
+
+            {project.changes && project.changes.length > 0 ? (
+              <div>
+                <p className="label-xs mb-2">What I changed</p>
+                <ul className="flex flex-col gap-1.5">
+                  {project.changes.slice(0, 3).map((change) => (
+                    <li key={change.commit} className="flex items-start gap-2 text-xs leading-snug text-white/55">
+                      <code className="shrink-0 font-mono text-[11px] text-[#bbccd7]/70">{change.commit}</code>
+                      <span>{change.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
 
             <TechChips tech={project.tech} limit={7} />
 
@@ -231,7 +266,7 @@ export default function Projects() {
               Featured projects<span className="text-white/25">.</span>
             </>
           }
-          subtitle="Three full-stack AI projects, each deployed as a live demo and open on GitHub. Every claim below traces back to the repository."
+          subtitle="Three open-source AI projects I run, secure and ship. Each card shows the original project, its licence and what I changed."
         />
       </div>
 

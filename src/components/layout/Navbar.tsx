@@ -120,7 +120,7 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/60">
+              <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-white/60">
                 {profile.company}
               </span>
             </span>

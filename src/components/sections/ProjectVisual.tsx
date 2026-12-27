@@ -12,33 +12,15 @@ export default function ProjectVisual({ project }: { project: Project }) {
   const words = project.title.split(' ');
 
   if (project.images.length > 0) {
-    const [first, second, third] = project.images;
     return (
-      <div className="grid h-full grid-cols-2 gap-3">
-        <div className="flex flex-col gap-3">
-          {[first, second].filter(Boolean).map((src) => (
-            <div key={src} className="overflow-hidden rounded-2xl border border-white/10">
-              <img
-                src={src}
-                alt={`${project.title} interface`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
-        {third ? (
-          <div className="overflow-hidden rounded-2xl border border-white/10">
-            <img
-              src={third}
-              alt={`${project.title} interface detail`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        ) : null}
+      <div className="h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+        <img
+          src={project.images[0]}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top"
+        />
       </div>
     );
   }
