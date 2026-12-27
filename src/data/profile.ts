@@ -25,7 +25,6 @@ export const profile: Profile = {
   linkedinHandle: 'linkedin.com/in/varunbp09',
   github: 'https://github.com/Varunbp06',
   githubHandle: 'github.com/Varunbp06',
-  photo: '/varun-bp-portrait.jpg',
   resume: '/Varun_BP_Software_Engineer.pdf',
   resumeFileName: 'Varun_BP_Software_Engineer.pdf',
   summary:

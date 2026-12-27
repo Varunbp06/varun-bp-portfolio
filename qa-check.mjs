@@ -5,9 +5,9 @@
  *   node qa-check.mjs                # in another
  *
  * Checks: console errors/warnings, uncaught exceptions, failed requests,
- * section anchors, responsive overflow at 8 widths, ⌘K palette, mobile menu,
- * sticky project stack, marquee media budget, external link hygiene, and the
- * resume asset. Exit code 1 on any failure.
+ * section anchors, responsive overflow at 10 widths, ⌘K palette, mobile menu,
+ * sticky project stack, certificate assets, external link hygiene, the resume
+ * asset, and the empty 4:5 hero portrait placeholder. Exit code 1 on failure.
  */
 import { spawn } from 'node:child_process';
 
@@ -170,10 +170,41 @@ async function main() {
     const response = await fetch(new URL(resumeHref, url).href, { method: 'HEAD' });
     check('resume file resolves', response.ok, `HTTP ${response.status}`);
   }
-  const photoOk = await evaluate(
-    `(() => { const img = document.querySelector('img[src*="varun-bp"]'); return img ? img.complete && img.naturalWidth > 0 : false; })()`,
-  );
-  check('hero portrait loaded', photoOk === true);
+  const heroPlaceholder = await evaluate(`(() => {
+    const outer = document.querySelector('[data-hero-portrait]');
+    const frame = document.querySelector('[data-portrait-frame]');
+    const copy = document.querySelector('[data-hero-copy]');
+    if (!outer || !frame || !copy) return null;
+    const f = frame.getBoundingClientRect();
+    const c = copy.getBoundingClientRect();
+    return {
+      ratio: f.width / f.height,
+      left: f.left,
+      right: f.right,
+      copyLeft: c.left,
+      copyRight: c.right,
+      images: frame.querySelectorAll('img').length,
+      oldPhotoAnywhere: document.querySelectorAll('img[src*="varun-bp"]').length,
+    };
+  })()`);
+  check('hero portrait placeholder rendered', heroPlaceholder !== null, JSON.stringify(heroPlaceholder));
+  if (heroPlaceholder) {
+    check(
+      'hero portrait placeholder is 4:5',
+      Math.abs(heroPlaceholder.ratio - 0.8) < 0.015,
+      `ratio ${heroPlaceholder.ratio.toFixed(3)}`,
+    );
+    check(
+      'hero portrait placeholder sits left of copy',
+      heroPlaceholder.right <= heroPlaceholder.copyLeft + 1,
+      `portrait right ${Math.round(heroPlaceholder.right)}, copy left ${Math.round(heroPlaceholder.copyLeft)}`,
+    );
+    check(
+      'hero portrait placeholder is empty',
+      heroPlaceholder.images === 0 && heroPlaceholder.oldPhotoAnywhere === 0,
+      `placeholder imgs ${heroPlaceholder.images}, old-photo imgs ${heroPlaceholder.oldPhotoAnywhere}`,
+    );
+  }
 
   // ---------------- Sticky project stack ----------------
   console.log('\n▸ Projects');
@@ -305,7 +336,7 @@ async function main() {
 
   // ---------------- Responsive ----------------
   console.log('\n▸ Responsive widths');
-  const widths = [360, 390, 430, 640, 768, 1024, 1280, 1440, 1920];
+  const widths = [320, 360, 390, 430, 640, 768, 1024, 1280, 1440, 1920];
   for (const width of widths) {
     await send('Emulation.setDeviceMetricsOverride', {
       width,

@@ -4,10 +4,11 @@ Cinematic single-page developer portfolio for **Varun B P** — Software Enginee
 at CRE Spacez India working with ERPNext, Frappe, WordPress and web management,
 with a B.E. in AI & Data Science and personal project experience across
 full-stack development and AI. Warm editorial design system — paper, deep ink,
-emerald brand and marigold accents — with an arched hero portrait, real project
-screenshots in browser frames, sticky-stacking project cards, five capability
-doors, a credential ledger and interactive skill tracing. All content is honest
-and source-verified.
+emerald brand and marigold accents — with an intentionally empty 4:5 hero
+portrait frame (awaiting a real photograph), real project screenshots in
+browser frames, sticky-stacking project cards, five capability doors, a
+credential ledger and interactive skill tracing. All content is honest and
+source-verified.
 
 **Live:** <https://varunbp.vercel.app/> · **Mirror:** <https://varunbp-portfolio.vercel.app/>
 
@@ -37,10 +38,11 @@ npm run preview -- --port 4175 --strictPort --host 127.0.0.1
 node qa-check.mjs
 ```
 
-The script asserts section anchors, link hygiene, the resume and portrait
-assets, sticky project stacking and card fit, certificate assets/thumbnails and
-verification links, ⌘K palette navigation, mobile menu, no overflow/clipping or
-sub-24px targets at nine widths, reduced-motion parity and a clean console.
+The script asserts section anchors, link hygiene, the resume asset, the empty
+4:5 hero placeholder, sticky project stacking and card fit, certificate
+assets/thumbnails and verification links, ⌘K palette navigation, mobile menu,
+no overflow/clipping or sub-24px targets at ten widths (including 320px),
+reduced-motion parity and a clean console.
 
 ## Content
 

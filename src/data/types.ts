@@ -29,7 +29,6 @@ export interface Profile {
   linkedinHandle: string;
   github: string;
   githubHandle: string;
-  photo: string;
   resume: string;
   resumeFileName: string;
   summary: string;

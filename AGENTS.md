@@ -30,14 +30,18 @@ certifications, achievements, contact — is real and traceable to one of:
 4. the previous portfolio source (`Varunbp06/varun-portfolio`,
    `src/data/portfolioData.js`) for the earlier full-stack projects,
    education detail, certifications and achievements,
-5. current role details supplied by Varun: Software Engineer at CRE Spacez India
-   (Dec 2026 – Present), working with ERPNext, Frappe, WordPress and web
+5. current role details supplied by Varun: Software Engineer at CRE Spacez India,
+   joining **14 December 2026**, working with ERPNext, Frappe, WordPress and web
    management; Agentic AI and Prompt Engineering are personal interests and
    project experience, not CRE Spacez job duties.
 
-The hero/about portrait is the approved 4:5 crop
-`public/varun-bp-portrait.jpg` (880×1100), derived from the portrait supplied
-by Varun. The older `public/varun-bp.jpg` is retained but no longer referenced.
+The hero portrait area is intentionally **empty** until Varun supplies a real
+photograph. Do not use the old `public/varun-bp.jpg` or
+`public/varun-bp-portrait.jpg`, stock photography, generated faces or an avatar
+as a replacement. The placeholder is the 4:5 arch frame with crop marks and a
+nameplate; the `Profile` data type no longer carries a `photo` field.
+Metadata uses the original typographic `public/og-card.png` (1200×630) and
+`public/apple-touch-icon.png`; no old portrait is referenced anywhere.
 Verified education details: B.E. CGPA **7.8 / 10** (not 7.9).
 
 **Never invent** a metric, client, employer, credential, project, screenshot,
@@ -60,14 +64,15 @@ node qa-check.mjs   # headless-Chrome QA against http://127.0.0.1:4175/
 
 `qa-check.mjs` drives real Chrome over CDP and asserts: the ten sections
 exist, no broken in-page anchors, one `<h1>` with the real name, safe external
-links, the resume file resolves, the portrait loads, three sticky project cards
+links, the resume file resolves, the hero placeholder is empty and 4:5 and sits
+left of the copy, no old-photo image is rendered, three sticky project cards
 with the real GitHub repos, three live demo links, card content fits, all five
 certificate assets resolve and thumbnails render, certificate verification links
 are preserved, the fake preview reel is gone, ⌘K palette + Escape + Enter
 navigation, nav scrolling, mobile menu open/Escape, no horizontal overflow or
-clipped UI or sub-24px targets at 360/390/430/640/768/1024/1280/1440/1920,
-reduced-motion content parity, and a clean console/request log. Run it before
-reporting any UI change done.
+clipped UI or sub-24px targets at
+320/360/390/430/640/768/1024/1280/1440/1920, reduced-motion content parity,
+and a clean console/request log. Run it before reporting any UI change done.
 
 ## Architecture
 
@@ -123,16 +128,20 @@ dark night panels breaking up the long page.
   uppercase tracked label, quiet lift). `ProjectButton` takes
   `tone="dark" | "paper"`. Buttons/links must stay ≥24px tall for QA (prefer
   ≥40–44px on primary controls).
-- **Signature sections:** Hero = portrait-left 4:5 arch on desktop, copy first
-  on mobile, `h1` is `Varun B P.`; Capabilities = five arched doors driven by
-  `capabilityDoors` in `src/data/capabilities.ts` (all eight capability IDs
-  mapped); Projects = 3 sticky stacked cards + technical modal + 7-item archive
-  ledger; Skills = traceable skill chips highlighting matching groups;
-  Certifications = status summary/filter + credential modal + 5 thumbnails;
-  Achievements = two offset feature cards; Contact = dark section with paper
-  form card and direct/social panels.
-- **Portrait:** `public/varun-bp-portrait.jpg` is 880×1100 (4:5). Hero arch
-  uses `aspect-[4/5]` + object-cover; do not reintroduce the old portrait path.
+- **Signature sections:** Hero = empty 4:5 portrait arch on the left with copy
+  on the right on desktop, copy first on mobile, `h1` is `Varun B P.`;
+  Capabilities = five arched doors driven by `capabilityDoors` in
+  `src/data/capabilities.ts` (all eight capability IDs mapped); Projects = 3
+  sticky stacked cards + technical modal + 7-item archive ledger; Skills =
+  traceable skill chips highlighting matching groups; Certifications = status
+  summary/filter + credential modal + 5 thumbnails; Achievements = two offset
+  feature cards; Contact = dark section with paper form card and direct/social
+  panels.
+- **Hero portrait placeholder:** `[data-hero-portrait]` / `[data-portrait-frame]`
+  is a deliberately empty 4:5 arch (`aspect-[4/5]`, `bg-paper-deep`, crop marks,
+  nameplate) with no `<img>`. It must remain left of `[data-hero-copy]` at
+  desktop. When Varun supplies the real photo, replace the placeholder contents
+  (keep the 4:5 frame) and update QA accordingly.
 - **Motion:** `FadeIn` is visible by default (transform/opacity only, no
   persistent opacity-0); `MotionConfig reducedMotion="user"` handles user
   preference. Hero has a role rotator and subtle ambient decoration; keep all

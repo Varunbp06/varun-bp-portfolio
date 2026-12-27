@@ -4,7 +4,6 @@ import { heroFacts, profile } from '../../data/profile';
 import { EASE } from '../../lib/motion';
 import { prefersReducedMotion } from '../../lib/utils';
 import ContactButton from '../ui/ContactButton';
-import Magnet from '../ui/Magnet';
 import Icon from '../ui/SocialIcon';
 
 const firstSentence =
@@ -53,56 +52,81 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-14 xl:gap-20">
-        {/* ---------------- Portrait ---------------- */}
+        {/* ---------------- Portrait placeholder ---------------- */}
         <motion.div
           initial={{ y: 24 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+          data-hero-portrait
           className="order-2 mx-auto w-full max-w-[300px] pt-3 sm:max-w-[340px] lg:order-1 lg:mx-0 lg:max-w-[460px] lg:pt-0"
         >
-          <Magnet padding={110} strength={4} className="relative block w-full">
-            <div className="relative w-full">
+          <div className="relative w-full">
+            <div
+              className="absolute -left-3 bottom-[-16px] right-8 top-10 rounded-t-[9rem] rounded-b-[2rem] border border-brand/20 bg-brand/[0.08] sm:-left-5 sm:right-14"
+              aria-hidden="true"
+            />
+            <figure className="relative m-0">
               <div
-                className="absolute -left-3 bottom-[-16px] right-8 top-10 rounded-t-[9rem] rounded-b-[2rem] border border-brand/20 bg-brand/[0.08] sm:-left-5 sm:right-14"
-                aria-hidden="true"
-              />
-              <figure className="relative m-0">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[9rem] rounded-b-[2rem] border border-ink/15 bg-night shadow-[0_30px_60px_-32px_rgba(16,26,23,0.55)]">
-                  <img
-                    src={profile.photo}
-                    alt={`${profile.name} — ${profile.title}`}
-                    width={880}
-                    height={1100}
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                </div>
-                <figcaption className="absolute -bottom-5 right-2 flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper-raised px-4 py-3 shadow-[0_16px_36px_-22px_rgba(16,26,23,0.55)] sm:right-5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand font-display text-[10px] font-bold text-paper">
-                    VB
+                role="img"
+                aria-label="Portrait placeholder — photograph to be added"
+                data-portrait-frame
+                className="relative aspect-[4/5] overflow-hidden rounded-t-[9rem] rounded-b-[2rem] border border-ink/15 bg-paper-deep shadow-[0_30px_60px_-32px_rgba(16,26,23,0.35)]"
+              >
+                <div className="paper-grain absolute inset-0 opacity-40" aria-hidden="true" />
+                <div
+                  className="absolute inset-5 rounded-t-[7.5rem] rounded-b-[1.5rem] border border-brand/20"
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute inset-8 rounded-t-[7rem] rounded-b-[1.25rem] border border-dashed border-ink/[0.12]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="absolute left-8 top-24 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-brand"
+                  aria-hidden="true"
+                >
+                  Portrait
+                </span>
+                <span
+                  className="absolute right-8 top-24 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ink/40"
+                  aria-hidden="true"
+                >
+                  01
+                </span>
+                <span
+                  className="absolute bottom-16 left-8 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-ink/45"
+                  aria-hidden="true"
+                >
+                  4 : 5
+                </span>
+                <span
+                  className="absolute left-1/2 top-1/2 h-px w-8 -translate-x-1/2 -translate-y-1/2 bg-brand/35"
+                  aria-hidden="true"
+                />
+                <span
+                  className="absolute left-1/2 top-1/2 h-8 w-px -translate-x-1/2 -translate-y-1/2 bg-brand/35"
+                  aria-hidden="true"
+                />
+              </div>
+              <figcaption className="absolute -bottom-5 right-2 flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper-raised px-4 py-3 shadow-[0_16px_36px_-22px_rgba(16,26,23,0.55)] sm:right-5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand font-display text-[10px] font-bold text-paper">
+                  VB
+                </span>
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+                    {profile.name}
                   </span>
-                  <span className="flex flex-col leading-none">
-                    <span className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
-                      {profile.name}
-                    </span>
-                    <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/50">
-                      Bengaluru · India
-                    </span>
+                  <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/50">
+                    Bengaluru · India
                   </span>
-                </figcaption>
-              </figure>
-            </div>
-          </Magnet>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </motion.div>
 
         {/* ---------------- Copy ---------------- */}
-        <div className="order-1 flex flex-col items-start lg:order-2">
+        <div data-hero-copy className="order-1 flex flex-col items-start lg:order-2">
           <motion.div
             initial={{ y: 14 }}
             animate={{ y: 0 }}
