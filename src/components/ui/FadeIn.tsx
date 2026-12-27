@@ -21,8 +21,8 @@ interface FadeInProps {
 export default function FadeIn({
   children,
   className,
-  duration = 0.7,
-  y = 30,
+  duration = 0.2,
+  y = 12,
   delay = 0,
   as = 'div',
 }: FadeInProps) {
@@ -31,10 +31,12 @@ export default function FadeIn({
   return (
     <MotionTag
       className={cn(className)}
-      initial={{ opacity: 0, y }}
+      /* PRT-09: content is visible by default. Only a short position shift
+         runs on entry (under 250 ms); text is never hidden. */
+      initial={{ opacity: 1, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration, delay, ease: EASE }}
+      transition={{ duration: Math.min(duration, 0.25), delay, ease: EASE }}
     >
       {children}
     </MotionTag>
