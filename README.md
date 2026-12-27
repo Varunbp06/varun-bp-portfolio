@@ -4,7 +4,7 @@ Cinematic single-page developer portfolio for **Varun B P** — Software Enginee
 at CRE Spacez India working with ERPNext, Frappe, WordPress and web management,
 with a B.E. in AI & Data Science and personal project experience across
 full-stack development and AI. Dark editorial
-design system with a magnetic portrait, a scroll-driven preview reel,
+design system with a magnetic portrait, real project screenshots,
 sticky-stacking project cards and honest, source-verified content.
 
 **Live:** <https://varunbp.vercel.app/> · **Mirror:** <https://varunbp-portfolio.vercel.app/>
