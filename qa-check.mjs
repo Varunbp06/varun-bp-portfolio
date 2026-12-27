@@ -152,7 +152,7 @@ async function main() {
   check('all ten sections present', structure.missing.length === 0, structure.missing.join(', '));
   check('no broken in-page anchors', structure.brokenAnchors.length === 0, structure.brokenAnchors.join(', '));
   check('no empty "#" anchors', structure.emptyAnchors === 0, `${structure.emptyAnchors} found`);
-  check('desktop nav has 9 links', structure.navLinks === 9, `found ${structure.navLinks}`);
+  check('desktop nav has 4 links', structure.navLinks === 4, `found ${structure.navLinks}`);
   check('exactly one <h1>', structure.h1s.length === 1, JSON.stringify(structure.h1s));
   check('h1 shows the real name', (structure.h1s[0] || '').includes('Varun B P'), structure.h1s[0]);
   check('all external links open safely', structure.badExternal.length === 0, JSON.stringify(structure.badExternal.slice(0, 3)));
@@ -213,6 +213,37 @@ async function main() {
     `[...new Set([...document.querySelectorAll('#projects a[href^="https://"]')].map((a) => a.href).filter((h) => h.includes('vercel.app')))]`,
   );
   check('three live demo links present', liveLinks.length >= 3, liveLinks.join(' , '));
+
+  // Certificates: every credential image and link must stay intact.
+  const certFiles = [
+    'hf-llm-course-certificate.svg',
+    'hf-agents-course-certificate.png',
+    'hf-context-engineering-certificate.png',
+    'hf-mcp-course-certificate.png',
+    'ms-agent-tools-applied-skills.png',
+  ];
+  const certAudit = await evaluate(`(async () => {
+    const files = ${JSON.stringify(certFiles)};
+    const results = [];
+    for (const file of files) {
+      const res = await fetch('/certificates/' + file, { method: 'HEAD' });
+      results.push({ file, ok: res.ok, status: res.status });
+    }
+    const thumbCount = document.querySelectorAll('#certifications img').length;
+    const links = [...document.querySelectorAll('#certifications a[href]')].map((a) => a.getAttribute('href'));
+    return { results, thumbCount, links };
+  })()`);
+  check(
+    'all five certificate image files resolve',
+    certAudit.results.length === 5 && certAudit.results.every((i) => i.ok),
+    JSON.stringify(certAudit.results),
+  );
+  check('certificate thumbnails render', certAudit.thumbCount >= 4, `${certAudit.thumbCount} thumbnails`);
+  check(
+    'certificate verification links preserved',
+    certAudit.links.filter((h) => h && h.startsWith('http')).length >= 5,
+    `${certAudit.links.length} links`,
+  );
 
   // PRT-10: the invented preview reel was removed; assert it stays gone.
   const reelGone = await evaluate(`!document.querySelector('section[aria-label*="preview reel"]')`);
