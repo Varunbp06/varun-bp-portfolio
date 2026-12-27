@@ -53,6 +53,15 @@ export interface Capability {
   tags: string[];
 }
 
+/** A themed "door" grouping one or more capability records. */
+export interface CapabilityDoor {
+  id: string;
+  number: string;
+  title: string;
+  kicker: string;
+  capabilityNumbers: string[];
+}
+
 export interface SkillGroup {
   category: string;
   summary: string;

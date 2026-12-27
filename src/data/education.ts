@@ -5,7 +5,7 @@ export const education: EducationEntry[] = [
     institution: 'Visvesvaraya Technological University (VTU)',
     qualification: 'Bachelor of Engineering — Artificial Intelligence & Data Science',
     detail: 'Karnataka, India',
-    score: 'CGPA 7.9 / 10',
+    score: 'CGPA 7.8 / 10',
     years: 'Dec 2022 – May 2026',
     coursework: [
       'Data Structures & Algorithms',

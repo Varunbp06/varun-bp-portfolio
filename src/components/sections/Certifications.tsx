@@ -11,9 +11,9 @@ import SectionHeading from '../ui/SectionHeading';
 type Filter = (typeof credentialStatuses)[number];
 
 const statusStyles: Record<CredentialStatus, string> = {
-  earned: 'border-emerald-400/35 bg-emerald-400/10 text-emerald-200',
-  completed: 'border-[#bbccd7]/35 bg-[#bbccd7]/10 text-[#dbe3ea]',
-  open: 'border-white/15 bg-white/[0.03] text-white/55',
+  earned: 'border-brand/25 bg-brand/[0.07] text-brand',
+  completed: 'border-ink/20 bg-ink/[0.05] text-ink/75',
+  open: 'border-ink/15 bg-transparent text-ink/55',
 };
 
 const statusLabels: Record<CredentialStatus, string> = {
@@ -54,22 +54,22 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="absolute inset-0 bg-black/80" aria-hidden="true" />
-      <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-white/12 bg-[#0f0f0f]">
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 p-6">
-          <div>
+      <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" aria-hidden="true" />
+      <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-[0_35px_90px_-25px_rgba(0,0,0,0.6)]">
+        <div className="flex items-start justify-between gap-4 border-b border-ink/10 p-6 sm:p-8">
+          <div className="min-w-0">
             <span
               className={cn(
-                'inline-flex rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.16em]',
+                'inline-flex rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em]',
                 statusStyles[entry.status],
               )}
             >
               {statusLabels[entry.status]}
             </span>
-            <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+            <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-3xl">
               {entry.title}
             </h3>
-            <p className="mt-1 text-sm text-white/50">
+            <p className="mt-2 text-sm text-ink/55">
               {entry.issuer} · {entry.dateLabel ?? entry.year} · {entry.level}
             </p>
           </div>
@@ -78,26 +78,26 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
             onClick={onClose}
             autoFocus
             aria-label="Close credential"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/40 hover:text-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink/65 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
           >
             <Icon name="close" />
           </button>
         </div>
 
-        <div className="flex flex-col gap-6 p-6">
+        <div className="flex flex-col gap-6 p-6 sm:p-8">
           {entry.asset ? (
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
+            <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white p-2 sm:p-3">
               <img
                 src={entry.asset}
                 alt={`${entry.title} certificate issued by ${entry.issuer}`}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full object-contain"
+                className="h-auto w-full rounded-xl object-contain"
               />
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-6">
-              <p className="text-sm leading-relaxed text-white/55">
+            <div className="rounded-2xl border border-dashed border-ink/20 bg-paper-raised p-6">
+              <p className="text-sm leading-relaxed text-ink/65">
                 {entry.status === 'completed'
                   ? 'The course is credited on my resume. The original certificate image is not available, so this entry links to the issuer\u2019s official course page rather than reproducing a document.'
                   : 'This is an open program I plan to complete next — shown as a preview, not a credential I hold.'}
@@ -105,15 +105,15 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
             </div>
           )}
 
-          <p className="text-sm leading-relaxed text-white/65">{entry.description}</p>
+          <p className="text-[15px] leading-relaxed text-ink/75 sm:text-base">{entry.description}</p>
 
           <div>
-            <p className="label-xs mb-3">Topics covered</p>
-            <ul className="flex flex-wrap gap-2">
+            <p className="label-xs">Topics covered</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
               {entry.topics.map((topic) => (
                 <li
                   key={topic}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] text-white/55"
+                  className="rounded-full border border-ink/10 bg-paper-raised px-3 py-1.5 text-[11px] text-ink/60"
                 >
                   {topic}
                 </li>
@@ -121,12 +121,12 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
             </ul>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5 border-t border-ink/10 pt-6">
             {entry.asset ? (
               <a
                 href={entry.asset}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white/85 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-paper transition-colors hover:bg-brand-bright"
               >
                 <Icon name="download" /> Download certificate
               </a>
@@ -136,7 +136,7 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
                 href={entry.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white/85 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
               >
                 Official page <Icon name="external" className="text-xs" />
               </a>
@@ -146,7 +146,7 @@ function CredentialModal({ entry, onClose }: { entry: Certification; onClose: ()
                 href={entry.evidenceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white/60 transition-colors hover:border-white/40 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/[0.12] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/55 transition-colors hover:border-brand hover:text-brand"
               >
                 Evidence: resume <Icon name="external" className="text-xs" />
               </a>
@@ -175,126 +175,130 @@ export default function Certifications() {
   ];
 
   return (
-    <section id="certifications" className="relative px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <section id="certifications" className="relative bg-paper px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
-        <SectionHeading
-          eyebrow="Credentials"
-          title={
-            <>
-              Certifications<span className="text-white/25">.</span>
-            </>
-          }
-          subtitle="Five certificates held, resume-verified courses completed, and what I am working toward next — each entry labelled honestly."
-        />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+          <SectionHeading
+            eyebrow="07 / Credentials"
+            title={
+              <>
+                Certifications<span className="text-brand">.</span>
+              </>
+            }
+            subtitle="Five certificates held, resume-verified courses completed, and what I am working toward next — each entry labelled honestly."
+          />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {summary.map((item, index) => (
-            <FadeIn
-              key={item.label}
-              delay={index * 0.05}
-              className="surface rounded-3xl p-5"
-            >
-              <p className="text-gradient-soft text-4xl font-extrabold tracking-tight">
-                {item.value}
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.16em] text-white/50">
-                {item.label}
-              </p>
-            </FadeIn>
-          ))}
+          <FadeIn className="grid grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 pt-5 lg:min-w-[360px] lg:border-t-0 lg:pt-0">
+            {summary.map((item) => (
+              <div key={item.label} className="px-4 first:pl-0 last:pr-0">
+                <p className="font-display text-3xl font-bold leading-none tracking-[-0.045em] text-ink sm:text-4xl">
+                  {item.value}
+                </p>
+                <p className="mt-2 max-w-[9rem] text-[11px] leading-snug text-ink/50">{item.label}</p>
+              </div>
+            ))}
+          </FadeIn>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
-          {credentialStatuses.map((status) => (
-            <button
-              key={status}
-              type="button"
-              role="tab"
-              aria-selected={filter === status}
-              onClick={() => setFilter(status)}
-              className={cn(
-                'rounded-full border px-4 py-2 text-xs uppercase tracking-[0.14em] transition-colors duration-300',
-                filter === status
-                  ? 'border-[#bbccd7] bg-[#bbccd7] text-[#0C0C0C]'
-                  : 'border-white/12 bg-white/[0.03] text-white/55 hover:border-white/35 hover:text-white',
-              )}
-            >
-              {status}
-            </button>
-          ))}
+        <div className="mt-10 flex flex-col gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter credentials">
+            {credentialStatuses.map((status) => (
+              <button
+                key={status}
+                type="button"
+                role="tab"
+                aria-selected={filter === status}
+                onClick={() => setFilter(status)}
+                className={cn(
+                  'min-h-[40px] rounded-full border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-300',
+                  filter === status
+                    ? 'border-brand bg-brand text-paper'
+                    : 'border-ink/15 bg-paper-raised text-ink/60 hover:border-brand/45 hover:text-brand',
+                )}
+              >
+                {status}
+              </button>
+            ))}
+          </div>
+
+          <p
+            aria-live="polite"
+            className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45"
+          >
+            Showing {results.length} of {certifications.length} credentials
+          </p>
         </div>
 
-        <p aria-live="polite" className="mt-4 text-xs uppercase tracking-[0.16em] text-white/40">
-          Showing {results.length} of {certifications.length} credentials
-        </p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-2 grid gap-x-12 md:grid-cols-2">
           {results.map((entry, index) => (
             <FadeIn
               key={entry.id}
-              delay={(index % 3) * 0.04}
-              className={cn(
-                'surface surface-hover flex flex-col gap-4 rounded-3xl p-6',
-                entry.status === 'open' ? 'border-dashed' : undefined,
-              )}
+              delay={(index % 2) * 0.04}
+              className="flex flex-col gap-4 border-t border-ink/10 py-7"
             >
-              <div className="flex items-start justify-between gap-3">
-                <span
-                  className={cn(
-                    'inline-flex rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.16em]',
-                    statusStyles[entry.status],
-                  )}
-                >
-                  {statusLabels[entry.status]}
-                </span>
-                <span className="text-[11px] uppercase tracking-[0.16em] text-white/30">
-                  {entry.year}
-                </span>
-              </div>
-
-              <div className="flex gap-4">
-                {entry.asset && entry.assetKind === 'png' ? (
+              <div className="flex items-start gap-4">
+                {entry.asset ? (
                   <img
                     src={entry.asset}
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    className="h-14 w-20 shrink-0 rounded-lg border border-white/10 object-cover"
+                    className={cn(
+                      'h-16 w-24 shrink-0 rounded-xl border border-ink/10 bg-white',
+                      entry.assetKind === 'svg'
+                        ? 'object-contain p-1'
+                        : 'object-cover object-top',
+                    )}
                   />
                 ) : (
-                  <span className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sm font-bold uppercase tracking-wider text-white/50">
+                  <span className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-paper-raised font-display text-sm font-bold uppercase tracking-[0.08em] text-ink/45">
                     {entry.issuer.slice(0, 3)}
                   </span>
                 )}
-                <div className="min-w-0">
-                  <h3 className="text-base font-semibold leading-snug tracking-tight text-white">
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    <span
+                      className={cn(
+                        'inline-flex rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em]',
+                        statusStyles[entry.status],
+                        entry.status === 'open' ? 'border-dashed' : undefined,
+                      )}
+                    >
+                      {statusLabels[entry.status]}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink/35">
+                      {entry.year}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 font-display text-xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
                     {entry.title}
                   </h3>
-                  <p className="mt-1 text-xs text-white/50">
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink/50">
                     {entry.issuer} · {entry.level}
                   </p>
                 </div>
               </div>
 
-              <p className="text-sm leading-relaxed text-white/50">{entry.description}</p>
+              <p className="text-sm leading-relaxed text-ink/60">{entry.description}</p>
 
               <ul className="flex flex-wrap gap-1.5">
                 {entry.topics.map((topic) => (
                   <li
                     key={topic}
-                    className="rounded-full border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/45"
+                    className="rounded-full border border-ink/10 bg-paper-raised px-2.5 py-1 text-[10px] uppercase tracking-[0.08em] text-ink/50"
                   >
                     {topic}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+              <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => setOpen(entry)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink/20 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/75 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
                 >
                   {entry.asset ? 'View certificate' : 'Details'}
                 </button>
@@ -303,7 +307,7 @@ export default function Certifications() {
                     href={entry.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-white/50 transition-colors hover:border-white/35 hover:text-white"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-ink/50 transition-colors hover:text-brand"
                   >
                     Official page <Icon name="external" className="text-[10px]" />
                   </a>

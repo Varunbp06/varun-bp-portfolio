@@ -5,66 +5,75 @@ import SectionHeading from '../ui/SectionHeading';
 
 export default function Education() {
   return (
-    <section id="education" className="relative px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-      <div className="mx-auto max-w-[1200px]">
+    <section
+      id="education"
+      className="relative border-y border-ink/[0.06] bg-paper-deep px-4 py-24 sm:px-6 lg:px-10 lg:py-32"
+    >
+      <div className="mx-auto max-w-[1400px]">
         <SectionHeading
-          eyebrow="Academic background"
+          eyebrow="06 / Academic background"
           title={
             <>
-              Education<span className="text-white/25">.</span>
+              Education<span className="text-brand">.</span>
             </>
           }
           subtitle="Formal computer-science foundation, from school through to a B.E. in AI & Data Science."
         />
 
-        <ol className="mt-12 flex flex-col gap-8 border-l border-white/10 pl-6 sm:pl-8">
+        <ol className="mt-12 border-t border-ink/[0.12]">
           {education.map((entry, index) => (
             <FadeIn
               key={entry.institution}
               delay={index * 0.05}
               as="li"
-              className="relative flex flex-col gap-3"
+              className="grid gap-5 border-b border-ink/[0.12] py-8 md:grid-cols-[150px_minmax(0,1fr)_auto] md:gap-8 lg:py-10"
             >
-              <span
-                className="absolute -left-[31px] top-2 h-2.5 w-2.5 rounded-full bg-[#bbccd7] sm:-left-[39px]"
-                aria-hidden="true"
-              />
-              <span className="label-xs">{entry.years}</span>
-              <h3 className="text-xl font-semibold leading-tight tracking-tight text-white sm:text-2xl">
-                {entry.qualification}
-              </h3>
-              <p className="text-sm text-white/55">
-                {entry.institution} · {entry.detail}
-              </p>
-              <p className="inline-flex w-fit rounded-full border border-white/12 bg-white/[0.03] px-3 py-1 text-xs uppercase tracking-[0.14em] text-[#bbccd7]/80">
-                {entry.score}
-              </p>
-              {entry.coursework.length ? (
-                <ul className="mt-1 flex flex-wrap gap-1.5">
-                  {entry.coursework.map((course) => (
-                    <li
-                      key={course}
-                      className="rounded-full border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[11px] text-white/45"
-                    >
-                      {course}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
+              <div>
+                <span className="font-mono text-[11px] font-medium tracking-[0.12em] text-brand">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p className="label-xs mt-2">{entry.years}</p>
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="font-display text-2xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-3xl">
+                  {entry.qualification}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                  {entry.institution} · {entry.detail}
+                </p>
+                {entry.coursework.length ? (
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {entry.coursework.map((course) => (
+                      <li
+                        key={course}
+                        className="rounded-full border border-ink/10 bg-paper/70 px-3 py-1.5 text-[11px] text-ink/55"
+                      >
+                        {course}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+
+              <div className="md:pt-0.5 md:text-right">
+                <span className="inline-flex rounded-full border border-brand/20 bg-brand/[0.06] px-4 py-2 text-xs font-medium text-brand">
+                  {entry.score}
+                </span>
+              </div>
             </FadeIn>
           ))}
         </ol>
 
-        <FadeIn className="mt-14">
-          <p className="label-xs mb-3">Languages</p>
-          <ul className="flex flex-wrap gap-2">
+        <FadeIn className="mt-12">
+          <p className="label-xs">Languages</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
             {languages.map((language) => (
               <li
                 key={language.name}
-                className="rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-xs text-white/60"
+                className="rounded-full border border-ink/[0.12] bg-paper/60 px-4 py-2 text-xs text-ink/60"
               >
-                <span className="font-medium text-white/85">{language.name}</span> ·{' '}
-                {language.level}
+                <span className="font-medium text-ink/85">{language.name}</span> · {language.level}
               </li>
             ))}
           </ul>

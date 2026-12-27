@@ -41,34 +41,22 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        {/* The header must stay hit-testable: the fixed wrapper is
-            pointer-events-none so the page beneath stays clickable. */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className={cn(
-            // `isolate` keeps the -z-10 glass layer inside this element's
-            // stacking context, so it can never slip behind the page.
-            'pointer-events-auto relative isolate mx-auto flex max-w-[1600px] items-center justify-between gap-4',
-            // Padding is constant across both states so the bar never changes
-            // height and the page beneath never shifts.
-            'px-4 py-4 sm:px-6 lg:px-10',
-          )}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="pointer-events-auto relative isolate mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10"
         >
-          {/* Glass surface. Only opacity animates: the backdrop blur is always
-              applied, so it can never pop in mid-transition, and nothing is
-              painted while the bar is transparent at the top of the page. */}
           <div
             aria-hidden="true"
             className={cn(
               'pointer-events-none absolute inset-0 -z-10 border-b transition-opacity duration-300 ease-out motion-reduce:transition-none',
-              scrolled ? 'border-white/[0.08] opacity-100' : 'border-transparent opacity-0',
+              scrolled ? 'border-ink/10 opacity-100' : 'border-transparent opacity-0',
             )}
             style={{
-              backgroundColor: 'rgba(10, 12, 16, 0.7)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
+              backgroundColor: 'rgba(244, 241, 232, 0.86)',
+              backdropFilter: 'blur(18px)',
+              WebkitBackdropFilter: 'blur(18px)',
             }}
           />
 
@@ -83,18 +71,23 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                   : 'smooth',
               });
             }}
-            className="group flex flex-col py-1.5 leading-none"
+            className="group flex min-h-[44px] items-center gap-3 py-1"
           >
-            <span className="text-sm font-semibold uppercase tracking-[0.24em] text-white">
-              {profile.name}
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand font-display text-xs font-bold tracking-[-0.02em] text-paper transition-colors duration-300 group-hover:bg-brand-bright">
+              VB
             </span>
-            <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-white/40 sm:block">
-              Software Engineer · ERPNext · WordPress · Web
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[15px] font-bold tracking-[-0.025em] text-ink">
+                {profile.name}
+              </span>
+              <span className="mt-1.5 hidden font-mono text-[9px] uppercase tracking-[0.16em] text-ink/45 sm:block">
+                Software Engineer · Bengaluru
+              </span>
             </span>
           </a>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5">
+            <ul className="flex items-center gap-1">
               {primaryItems.map((item) => (
                 <li key={item.id}>
                   <a
@@ -105,10 +98,10 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                     }}
                     aria-current={active === item.id ? 'true' : undefined}
                     className={cn(
-                      'rounded-full px-2.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 xl:px-3 xl:text-[12px]',
+                      'inline-flex min-h-[40px] items-center rounded-full px-3.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-300',
                       active === item.id
-                        ? 'bg-white/10 text-white'
-                        : 'text-white/50 hover:text-white',
+                        ? 'bg-brand text-paper'
+                        : 'text-ink/60 hover:bg-ink/[0.05] hover:text-ink',
                     )}
                   >
                     {item.label}
@@ -122,20 +115,28 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenPalette}
-              className="hidden items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-2 text-[11px] uppercase tracking-[0.16em] text-white/55 transition-colors duration-300 hover:border-white/30 hover:text-white sm:inline-flex"
+              className="hidden min-h-[40px] items-center gap-2 rounded-full border border-ink/[0.12] bg-paper-raised/60 px-3.5 text-[11px] uppercase tracking-[0.14em] text-ink/60 transition-colors duration-300 hover:border-ink/30 hover:text-ink sm:inline-flex"
               aria-label="Open command palette"
             >
               <Icon name="search" className="text-sm" />
               <span className="hidden 2xl:inline">Search</span>
-              <kbd className="ml-1 hidden rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-white/45 2xl:inline">
+              <kbd className="ml-1 hidden rounded border border-ink/15 px-1.5 py-0.5 font-mono text-[10px] text-ink/45 2xl:inline">
                 ⌘K
               </kbd>
             </button>
 
+            <a
+              href={profile.resume}
+              download={profile.resumeFileName}
+              className="hidden min-h-[40px] items-center gap-2 rounded-full border border-ink/15 px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/75 transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-paper xl:inline-flex"
+            >
+              <Icon name="download" className="text-sm" /> Résumé
+            </a>
+
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[11px] uppercase tracking-[0.16em] text-white/70 transition-colors duration-300 hover:border-white/30 hover:text-white lg:hidden"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-ink/15 bg-paper-raised/70 px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80 transition-colors duration-300 hover:border-brand hover:text-brand lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
             >
@@ -152,10 +153,10 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
-              className="fixed inset-0 z-[70] flex flex-col bg-[#0C0C0C]"
+              className="fixed inset-0 z-[70] flex flex-col bg-paper text-ink"
             >
-              <div className="flex items-center justify-between px-5 py-5">
-                <span className="text-sm font-semibold uppercase tracking-[0.24em] text-white">
+              <div className="flex items-center justify-between px-5 py-4">
+                <span className="font-display text-[15px] font-bold tracking-[-0.025em]">
                   {profile.name}
                 </span>
                 <button
@@ -163,52 +164,55 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                   onClick={() => setMenuOpen(false)}
                   autoFocus
                   aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink/80 transition-colors hover:border-brand hover:text-brand"
                 >
                   <Icon name="close" className="text-lg" />
                 </button>
               </div>
               <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pb-10">
-                <ul className="flex flex-col divide-y divide-white/8">
-                  {navItems.map((item) => (
-                    <li key={item.id}>
+                <ul className="flex flex-col border-t border-ink/10">
+                  {navItems.map((item, index) => (
+                    <li key={item.id} className="border-b border-ink/10">
                       <a
                         href={`#${item.id}`}
                         onClick={(event) => {
                           event.preventDefault();
                           go(item.id);
                         }}
-                        className="flex items-center justify-between py-4 text-2xl font-semibold text-white/85 transition-colors hover:text-white"
+                        className="flex min-h-[60px] items-center justify-between gap-4 py-3.5 font-display text-[1.75rem] font-semibold leading-none tracking-[-0.03em] text-ink transition-colors hover:text-brand"
                       >
-                        {item.label}
-                        <Icon name="arrow-right" className="text-base text-white/35" />
+                        <span>{item.label}</span>
+                        <span className="flex items-center gap-3 font-mono text-[10px] font-medium tracking-[0.14em] text-ink/35">
+                          {String(index + 1).padStart(2, '0')}
+                          <Icon name="arrow-right" className="text-base text-ink/40" />
+                        </span>
                       </a>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setMenuOpen(false);
                       onOpenPalette();
                     }}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-brand hover:text-brand"
                   >
                     <Icon name="search" /> Search
                   </button>
                   <a
                     href={profile.resume}
                     download={profile.resumeFileName}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-paper"
                   >
-                    <Icon name="download" /> Resume
+                    <Icon name="download" /> Résumé
                   </a>
                   <a
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-brand hover:text-brand"
                   >
                     <Icon name="github" /> GitHub
                   </a>
@@ -216,12 +220,14 @@ export default function Navbar({ onOpenPalette }: NavbarProps) {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-brand hover:text-brand"
                   >
                     <Icon name="linkedin" /> LinkedIn
                   </a>
                 </div>
-                <p className="mt-8 text-xs text-white/40">{profile.statusLine}</p>
+                <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45">
+                  {profile.statusLine}
+                </p>
               </nav>
             </div>,
             document.body,

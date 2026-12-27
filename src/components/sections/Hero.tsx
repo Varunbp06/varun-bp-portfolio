@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { profile } from '../../data/profile';
+import { heroFacts, profile } from '../../data/profile';
 import { EASE } from '../../lib/motion';
 import { prefersReducedMotion } from '../../lib/utils';
 import ContactButton from '../ui/ContactButton';
-import Icon from '../ui/SocialIcon';
 import Magnet from '../ui/Magnet';
+import Icon from '../ui/SocialIcon';
 
-const firstNameLine = "Hi, I'm";
-// Keep the employer named once above the fold (in the status badge). The
-// hero sentence focuses on the work instead of repeating the employer.
 const firstSentence =
   'I build practical web systems with ERPNext, Frappe and WordPress, and explore Agentic AI through shipped projects.';
+
+const facts = [
+  { label: 'Based in', value: profile.location },
+  { label: 'Education', value: heroFacts[0] },
+  { label: 'Focus', value: profile.focus },
+];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -20,7 +23,7 @@ export default function Hero() {
     if (prefersReducedMotion()) return;
     const timer = window.setInterval(
       () => setRoleIndex((index) => (index + 1) % profile.roles.length),
-      2600,
+      2800,
     );
     return () => window.clearInterval(timer);
   }, []);
@@ -28,37 +31,90 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:px-10 lg:pt-32"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-paper px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pb-14 lg:pt-28"
     >
-      {/* Ambient depth: vignette + faint grid + drifting glow */}
-      <div className="pointer-events-none absolute inset-0 ink-vignette" aria-hidden="true" />
+      {/* Warm editorial backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.16]"
+        className="pointer-events-none absolute inset-0 paper-grid opacity-70"
         aria-hidden="true"
         style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
-          backgroundSize: '96px 96px',
-          maskImage: 'radial-gradient(80% 60% at 50% 40%, black, transparent 75%)',
-          WebkitMaskImage: 'radial-gradient(80% 60% at 50% 40%, black, transparent 75%)',
+          maskImage: 'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.35) 62%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, black 0%, rgba(0,0,0,0.35) 62%, transparent 100%)',
         }}
       />
+      <div
+        className="pointer-events-none absolute -right-48 top-24 h-[34rem] w-[34rem] rounded-full bg-brand/[0.07] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 left-8 hidden h-24 w-24 rounded-full border border-brand/15 lg:block"
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+      <div className="relative mx-auto grid w-full max-w-[1400px] items-center gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-14 xl:gap-20">
+        {/* ---------------- Portrait ---------------- */}
+        <motion.div
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+          className="order-2 mx-auto w-full max-w-[300px] pt-3 sm:max-w-[340px] lg:order-1 lg:mx-0 lg:max-w-[460px] lg:pt-0"
+        >
+          <Magnet padding={110} strength={4} className="relative block w-full">
+            <div className="relative w-full">
+              <div
+                className="absolute -left-3 bottom-[-16px] right-8 top-10 rounded-t-[9rem] rounded-b-[2rem] border border-brand/20 bg-brand/[0.08] sm:-left-5 sm:right-14"
+                aria-hidden="true"
+              />
+              <figure className="relative m-0">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[9rem] rounded-b-[2rem] border border-ink/15 bg-night shadow-[0_30px_60px_-32px_rgba(16,26,23,0.55)]">
+                  <img
+                    src={profile.photo}
+                    alt={`${profile.name} — ${profile.title}`}
+                    width={880}
+                    height={1100}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/35 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                </div>
+                <figcaption className="absolute -bottom-5 right-2 flex items-center gap-3 rounded-2xl border border-ink/10 bg-paper-raised px-4 py-3 shadow-[0_16px_36px_-22px_rgba(16,26,23,0.55)] sm:right-5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand font-display text-[10px] font-bold text-paper">
+                    VB
+                  </span>
+                  <span className="flex flex-col leading-none">
+                    <span className="font-display text-sm font-semibold tracking-[-0.02em] text-ink">
+                      {profile.name}
+                    </span>
+                    <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink/50">
+                      Bengaluru · India
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </Magnet>
+        </motion.div>
+
         {/* ---------------- Copy ---------------- */}
-        <div className="order-2 flex flex-col items-start gap-5 lg:order-1">
+        <div className="order-1 flex flex-col items-start lg:order-2">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-            className="flex flex-wrap items-center gap-3"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: EASE }}
+            className="flex flex-wrap items-center gap-x-4 gap-y-2"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/[0.06] px-3 py-1.5">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:hidden" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand" />
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-brand">
                 {profile.statusLine}
               </span>
             </span>
@@ -66,44 +122,41 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-            className="text-sm uppercase tracking-[0.4em] text-white/45"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+            className="mt-7 font-mono text-[11px] uppercase tracking-[0.22em] text-ink/50"
           >
-            {firstNameLine}
+            Hello, I&apos;m
           </motion.p>
 
-          {/* The name is ~4.32em wide and the two-column layout leaves it
-              ~0.51 vw per unit, so at 11vw the two met within a pixel between
-              1040px and 1160px and the trailing "P" dropped onto a line of its
-              own. 10vw clears the column with margin, and nowrap makes a single
-              line a guarantee rather than a coincidence. */}
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
-            className="text-gradient-hero whitespace-nowrap text-[clamp(3rem,10vw,9.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em]"
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
+            className="mt-2 font-display text-[clamp(3.8rem,8.6vw,8.5rem)] font-bold leading-[0.82] tracking-[-0.055em] text-ink"
           >
-            {profile.name}
+            <span className="block">Varun</span>{' '}
+            <span className="block">
+              B P<span className="text-brand">.</span>
+            </span>
           </motion.h1>
 
-          {/* Rotating role */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35, ease: EASE }}
-            className="flex h-[2.6em] items-center overflow-hidden"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
+            className="mt-5 flex min-h-[2.2em] items-center overflow-hidden"
           >
-            <span className="mr-3 hidden h-px w-10 bg-white/25 sm:block" aria-hidden="true" />
+            <span className="mr-3 hidden h-px w-8 bg-ink/25 sm:block" aria-hidden="true" />
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={profile.roles[roleIndex]}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -18 }}
-                transition={{ duration: 0.4, ease: EASE }}
-                className="text-gradient-soft text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl"
+                initial={{ y: 12 }}
+                animate={{ y: 0 }}
+                exit={{ y: -12 }}
+                transition={{ duration: 0.3, ease: EASE }}
+                className="text-xl font-medium tracking-[-0.02em] text-ink/80 sm:text-2xl lg:text-[1.7rem]"
               >
                 {profile.roles[roleIndex]}
               </motion.span>
@@ -111,37 +164,43 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
-            className="max-w-xl text-sm leading-relaxed text-white/60 sm:text-base"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
+            className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/65 sm:text-base"
           >
             {firstSentence}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: EASE }}
-            className="mt-2 flex flex-wrap items-center gap-3"
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.55, delay: 0.38, ease: EASE }}
+            className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-3"
           >
-            <ContactButton href="#contact">Let&apos;s talk</ContactButton>
-            <ContactButton href={profile.resume} download={profile.resumeFileName}>
-              <Icon name="download" /> Resume
+            <ContactButton href="#contact">
+              Start a conversation <Icon name="arrow-right" className="text-sm" />
             </ContactButton>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors duration-300 hover:border-white/60 hover:bg-white/10 hover:text-white"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink/20 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/80 transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-paper"
             >
-              View projects <Icon name="arrow-right" className="text-sm" />
+              View work <Icon name="arrow-down" className="text-sm" />
             </a>
-            <div className="flex items-center gap-2">
+            <a
+              href={profile.resume}
+              download={profile.resumeFileName}
+              className="inline-flex min-h-[44px] items-center gap-2 px-1 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/60 underline decoration-ink/25 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"
+            >
+              <Icon name="download" className="text-sm" /> Résumé
+            </a>
+            <div className="flex items-center gap-1.5">
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-lg text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-lg text-ink/65 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
               >
                 <Icon name="github" />
               </a>
@@ -150,81 +209,29 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-lg text-white/70 transition-colors hover:border-white/40 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-lg text-ink/65 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
               >
                 <Icon name="linkedin" />
               </a>
             </div>
           </motion.div>
 
+          <dl className="mt-9 grid w-full grid-cols-1 gap-5 border-t border-ink/10 pt-6 sm:grid-cols-3 sm:gap-4">
+            {facts.map((fact, index) => (
+              <motion.div
+                key={fact.label}
+                initial={{ y: 10 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.45, delay: 0.44 + index * 0.05, ease: EASE }}
+                className="min-w-0"
+              >
+                <dt className="label-xs">{fact.label}</dt>
+                <dd className="mt-1.5 text-sm leading-snug text-ink/75">{fact.value}</dd>
+              </motion.div>
+            ))}
+          </dl>
         </div>
-
-        {/* ---------------- Magnetic portrait ---------------- */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.6, ease: EASE }}
-          className="order-1 flex justify-center lg:order-2 lg:justify-end"
-        >
-          <Magnet padding={150} strength={3} className="relative">
-            <div className="relative aspect-[4/5] w-[240px] sm:w-[320px] lg:w-[380px] xl:w-[440px]">
-              {/* Halo */}
-              <div
-                className="absolute -inset-8 rounded-full opacity-70"
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(60% 60% at 50% 40%, rgba(187,204,215,0.22), transparent 70%)',
-                }}
-              />
-              {/* Orbiting ring */}
-              <div
-                className="animate-orbit-slow absolute -inset-6 rounded-full border border-dashed border-white/12"
-                aria-hidden="true"
-              />
-              {/* Portrait — fixed aspect ratio, no layout shift */}
-              <div className="relative h-full w-full overflow-hidden rounded-[36px] border border-white/15 bg-[#111]">
-                <img
-                  src={profile.photo}
-                  alt={`${profile.name} — ${profile.title}`}
-                  width={880}
-                  height={1100}
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#0C0C0C] via-transparent to-transparent"
-                  aria-hidden="true"
-                />
-              </div>
-
-              {/* Floating caption cards */}
-              <div className="absolute -left-4 bottom-6 hidden rounded-2xl border border-white/12 bg-[#111]/95 px-4 py-3 sm:block">
-                <p className="label-xs">Focus</p>
-                <p className="mt-1 text-xs font-medium text-white/80">
-                  {profile.focus}
-                </p>
-              </div>
-              <div className="animate-soft-float absolute -right-3 top-8 hidden rounded-2xl border border-white/12 bg-[#111]/95 px-4 py-3 sm:block">
-                <p className="label-xs">Based in</p>
-                <p className="mt-1 text-xs font-medium text-white/80">
-                  {profile.location.split(',')[0]}
-                </p>
-              </div>
-            </div>
-          </Magnet>
-        </motion.div>
       </div>
-
-      <a
-        href="#about"
-        aria-label="Scroll to the About section"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/40 transition-colors hover:text-white lg:flex"
-      >
-        Scroll
-        <Icon name="arrow-down" className="text-base motion-safe:animate-bounce" />
-      </a>
     </section>
   );
 }

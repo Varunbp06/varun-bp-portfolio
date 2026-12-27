@@ -1,120 +1,94 @@
-import { profile, stats } from '../../data/profile';
-import AnimatedText from '../ui/AnimatedText';
+import { heroFacts, profile, stats } from '../../data/profile';
 import FadeIn from '../ui/FadeIn';
 import Icon from '../ui/SocialIcon';
+import SectionHeading from '../ui/SectionHeading';
 
-/** Purely decorative depth objects — CSS/SVG only, no WebGL payload. */
-function CornerObjects() {
-  return (
-    <div className="pointer-events-none absolute inset-0 hidden select-none md:block" aria-hidden="true">
-      {/* Top-left: moon */}
-      <div className="animate-soft-float absolute left-6 top-10 h-14 w-14 rounded-full border border-white/12 lg:left-12">
-        <div className="absolute inset-1.5 rounded-full bg-gradient-to-br from-white/25 to-transparent" />
-        <div className="absolute inset-4 rounded-full bg-[#0C0C0C]" />
-      </div>
-      {/* Bottom-left: floating cube */}
-      <div className="animate-soft-float absolute bottom-16 left-8 h-16 w-16 [animation-delay:-3s] lg:left-16">
-        <div className="h-full w-full rotate-12 rounded-2xl border border-white/12 bg-gradient-to-br from-white/[0.12] to-transparent" />
-      </div>
-      {/* Top-right: stacked bars */}
-      <div className="animate-soft-float absolute right-8 top-12 flex flex-col gap-1.5 [animation-delay:-5s] lg:right-16">
-        <span className="h-1.5 w-16 rounded-full bg-white/20" />
-        <span className="h-1.5 w-10 rounded-full bg-white/12" />
-        <span className="h-1.5 w-6 rounded-full bg-white/10" />
-      </div>
-      {/* Bottom-right: orbit group */}
-      <div className="animate-orbit-slow absolute bottom-14 right-10 h-20 w-20 rounded-full border border-dashed border-white/12 lg:right-20">
-        <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-white/40" />
-      </div>
-      <div className="absolute bottom-20 right-16 h-24 w-24 rounded-full border border-white/8 lg:right-28" />
-    </div>
-  );
-}
+const meta = [
+  { label: 'Now', value: profile.statusLine },
+  { label: 'Focus', value: profile.focus },
+  { label: 'Education', value: heroFacts[0] },
+  { label: 'Base', value: profile.location },
+];
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
-      <CornerObjects />
+    <section id="about" className="relative bg-paper px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1400px]">
+        <SectionHeading
+          eyebrow="01 / About"
+          title={
+            <>
+              About<span className="text-brand">.</span>
+            </>
+          }
+        />
 
-      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-14">
-        <FadeIn className="flex flex-col items-center text-center">
-          <span className="label-xs">Introduction</span>
-          <h2 className="text-gradient-hero mt-4 text-[clamp(2.5rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
-            About me
-          </h2>
-        </FadeIn>
-
-        <div className="flex flex-col gap-6">
-          <AnimatedText
-            text={profile.summary}
-            className="text-lg leading-relaxed text-white/75 sm:text-xl lg:text-2xl"
-          />
-          <AnimatedText
-            text={profile.summaryDeep}
-            className="text-base leading-relaxed text-white/50 sm:text-lg"
-          />
-        </div>
-
-        <FadeIn delay={0.1} className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-          <p className="text-lg italic leading-relaxed text-white/70 sm:text-xl">
-            “{profile.quote}”
-          </p>
-        </FadeIn>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              key: 'Now',
-              value: `Software Engineer at ${profile.company} — ERPNext, Frappe & WordPress`,
-            },
-            { key: 'Focus', value: `${profile.focus} · Python · Full-stack` },
-            { key: 'Education', value: 'B.E. AI & Data Science, VTU — 2026' },
-            { key: 'Base', value: profile.location },
-          ].map((card, index) => (
-            <FadeIn
-              key={card.key}
-              delay={index * 0.06}
-              className="rounded-2xl border border-white/10 bg-white/[0.02] p-5"
+        <div className="mt-14 grid gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+          <FadeIn className="flex flex-col items-start">
+            <span
+              aria-hidden="true"
+              className="font-display text-[7rem] leading-[0.6] text-brand/20"
             >
-              <p className="label-xs text-[#bbccd7]">{card.key}</p>
-              <p className="mt-2 text-sm leading-snug text-white/70">{card.value}</p>
+              &ldquo;
+            </span>
+            <blockquote className="mt-2 font-display text-[1.8rem] font-medium leading-[1.18] tracking-[-0.035em] text-ink sm:text-[2.15rem]">
+              {profile.quote}
+            </blockquote>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={profile.resume}
+                download={profile.resumeFileName}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/80 transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-paper"
+              >
+                <Icon name="download" /> Download résumé
+              </a>
+              <a
+                href="#projects"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/60 transition-colors duration-300 hover:text-brand"
+              >
+                See selected work <Icon name="arrow-right" />
+              </a>
+            </div>
+          </FadeIn>
+
+          <div className="flex flex-col gap-7">
+            <FadeIn>
+              <p className="text-lg leading-[1.7] text-ink/80 sm:text-xl">{profile.summary}</p>
             </FadeIn>
-          ))}
+            <FadeIn delay={0.06}>
+              <p className="text-[15px] leading-[1.8] text-ink/60 sm:text-base">
+                {profile.summaryDeep}
+              </p>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <dl className="grid gap-x-8 gap-y-5 border-t border-ink/10 pt-7 sm:grid-cols-2">
+                {meta.map((item) => (
+                  <div key={item.label} className="min-w-0">
+                    <dt className="label-xs">{item.label}</dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-ink/75">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </FadeIn>
+          </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="mt-16 grid border-y border-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
           {stats.map((stat, index) => (
             <FadeIn
               key={stat.label}
               delay={index * 0.06}
-              className="surface surface-hover rounded-3xl p-6"
+              className="flex flex-col items-start py-7 sm:px-8 sm:py-9 sm:first:pl-0 sm:last:pr-0"
             >
-              <p className="text-gradient-soft text-5xl font-extrabold tracking-tight">
+              <p className="font-display text-6xl font-bold leading-none tracking-[-0.05em] text-ink lg:text-7xl">
                 {stat.value}
+                <span className="text-brand">.</span>
               </p>
-              <p className="mt-3 text-sm font-medium uppercase tracking-[0.14em] text-white/70">
-                {stat.label}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-white/40">{stat.description}</p>
+              <p className="mt-4 text-sm font-medium text-ink">{stat.label}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink/50">{stat.description}</p>
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn className="flex flex-wrap gap-3">
-          <a
-            href={profile.resume}
-            download={profile.resumeFileName}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-xs uppercase tracking-[0.18em] text-white/85 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
-          >
-            <Icon name="download" /> Download resume
-          </a>
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-xs uppercase tracking-[0.18em] text-white/85 transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white"
-          >
-            View projects <Icon name="arrow-right" />
-          </a>
-        </FadeIn>
       </div>
     </section>
   );

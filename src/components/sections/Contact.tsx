@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { profile, socials } from '../../data/profile';
+import { cn } from '../../lib/utils';
+import ContactButton from '../ui/ContactButton';
 import FadeIn from '../ui/FadeIn';
 import Icon from '../ui/SocialIcon';
 import SectionHeading from '../ui/SectionHeading';
-import ContactButton from '../ui/ContactButton';
 
 type Status = { type: 'success' | 'error'; text: string } | null;
 
@@ -145,26 +146,47 @@ export default function Contact() {
   };
 
   const fieldClass =
-    'w-full rounded-2xl border border-white/12 bg-white/[0.03] px-4 py-3.5 text-sm text-white placeholder:text-white/30 transition-colors duration-300 focus:border-[#bbccd7]/60 focus:outline-none';
+    'w-full rounded-2xl border border-ink/[0.12] bg-paper-raised px-4 py-3.5 text-sm text-ink placeholder:text-ink/35 transition-colors duration-300 focus:border-brand focus:bg-white focus:outline-none';
 
   return (
-    <section id="contact" className="relative px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-      <div className="mx-auto max-w-[1400px]">
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-paper/10 bg-night px-4 py-24 text-paper sm:px-6 lg:px-10 lg:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_8%,rgba(22,115,95,0.34),transparent_42%),radial-gradient(circle_at_92%_88%,rgba(217,138,43,0.12),transparent_36%)]"
+      />
+
+      <div className="relative mx-auto max-w-[1400px]">
         <SectionHeading
-          eyebrow="Contact"
+          theme="ink"
+          eyebrow="09 / Contact"
           title={
             <>
-              Let&apos;s build something<span className="text-white/25">.</span>
+              Let&apos;s build something<span className="text-accent">.</span>
             </>
           }
           subtitle="Let's connect about software engineering, ERPNext, Frappe, WordPress, web management, AI projects or collaboration."
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-7">
           {/* ---------------- Form ---------------- */}
-          <FadeIn className="surface rounded-3xl p-6 sm:p-8">
-            <h3 className="text-lg font-semibold tracking-tight text-white">Send a message</h3>
-            <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4" noValidate>
+          <FadeIn className="rounded-[2rem] border border-paper/10 bg-paper p-6 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] sm:p-8 lg:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="label-xs">Start a conversation</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+                  Send a message
+                </h3>
+              </div>
+              <span className="hidden items-center gap-2 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/40 sm:inline-flex">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                Straight to inbox
+              </span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5" noValidate>
               {/* Honeypot — invisible to people, irresistible to bots */}
               <input
                 type="text"
@@ -177,7 +199,7 @@ export default function Contact() {
                 autoComplete="off"
                 aria-hidden="true"
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-name" className="label-xs">
                     Name
@@ -195,10 +217,10 @@ export default function Contact() {
                     required
                     aria-invalid={errors.name ? true : undefined}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    className={fieldClass}
+                    className={cn(fieldClass, errors.name && 'border-[#A63D27] bg-[#A63D27]/[0.03]')}
                   />
                   {errors.name ? (
-                    <p id="contact-name-error" role="alert" className="text-xs text-rose-300">
+                    <p id="contact-name-error" role="alert" className="text-xs text-[#963520]">
                       {errors.name}
                     </p>
                   ) : null}
@@ -221,10 +243,10 @@ export default function Contact() {
                     required
                     aria-invalid={errors.email ? true : undefined}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    className={fieldClass}
+                    className={cn(fieldClass, errors.email && 'border-[#A63D27] bg-[#A63D27]/[0.03]')}
                   />
                   {errors.email ? (
-                    <p id="contact-email-error" role="alert" className="text-xs text-rose-300">
+                    <p id="contact-email-error" role="alert" className="text-xs text-[#963520]">
                       {errors.email}
                     </p>
                   ) : null}
@@ -247,10 +269,14 @@ export default function Contact() {
                   required
                   aria-invalid={errors.message ? true : undefined}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  className={fieldClass}
+                  className={cn(
+                    fieldClass,
+                    'resize-y',
+                    errors.message && 'border-[#A63D27] bg-[#A63D27]/[0.03]',
+                  )}
                 />
                 {errors.message ? (
-                  <p id="contact-message-error" role="alert" className="text-xs text-rose-300">
+                  <p id="contact-message-error" role="alert" className="text-xs text-[#963520]">
                     {errors.message}
                   </p>
                 ) : null}
@@ -260,13 +286,18 @@ export default function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`text-sm ${status.type === 'success' ? 'text-emerald-300' : 'text-rose-300'}`}
+                  className={cn(
+                    'rounded-2xl border px-4 py-3 text-sm',
+                    status.type === 'success'
+                      ? 'border-brand/25 bg-brand/[0.06] text-brand'
+                      : 'border-[#A63D27]/25 bg-[#A63D27]/[0.05] text-[#8E3220]',
+                  )}
                 >
                   <p>{status.text}</p>
                   {status.type === 'error' ? (
                     <a
                       href={mailtoHref}
-                      className="mt-1 inline-flex items-center gap-2 py-1.5 text-xs uppercase tracking-[0.14em] text-white/70 underline underline-offset-4 transition-colors hover:text-white"
+                      className="mt-1 inline-flex min-h-[32px] items-center gap-2 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/70 underline underline-offset-4 transition-colors hover:text-brand"
                     >
                       <Icon name="mail" /> Email me directly
                     </a>
@@ -274,14 +305,14 @@ export default function Contact() {
                 </div>
               ) : null}
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
                 <ContactButton type="submit" disabled={sending}>
                   {sending ? 'Sending…' : 'Send message'}
                 </ContactButton>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="inline-flex items-center gap-2 py-2 text-xs uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-white"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ink/50 transition-colors hover:text-brand"
                 >
                   <Icon name={copied ? 'check' : 'mail'} />
                   {copied ? 'Email copied' : 'Copy email instead'}
@@ -291,59 +322,77 @@ export default function Contact() {
           </FadeIn>
 
           {/* ---------------- Details ---------------- */}
-          <FadeIn delay={0.08} className="flex flex-col gap-4">
-            <div className="surface rounded-3xl p-6 sm:p-8">
-              <h3 className="text-lg font-semibold tracking-tight text-white">Details</h3>
-              <ul className="mt-5 flex flex-col gap-4">
-                <li className="flex items-start gap-3">
-                  <Icon name="mail" className="mt-1 text-base text-[#bbccd7]/70" />
-                  <span className="flex flex-col">
-                    <span className="label-xs">Email</span>
+          <FadeIn delay={0.08} className="flex flex-col gap-5">
+            <div className="rounded-[2rem] border border-paper/10 bg-paper/[0.035] p-6 sm:p-8">
+              <p className="label-xs">Direct</p>
+              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-paper sm:text-3xl">
+                Reach me directly
+              </h3>
+              <ul className="mt-6 flex flex-col">
+                <li className="flex items-start gap-4 border-t border-paper/10 py-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/10 bg-paper/[0.04] text-accent">
+                    <Icon name="mail" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/40">
+                      Email
+                    </span>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="inline-block py-1.5 text-sm text-white/75 transition-colors hover:text-white"
+                      className="mt-0.5 inline-block py-1 text-sm text-paper/80 transition-colors hover:text-accent"
                     >
                       {profile.email}
                     </a>
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Icon name="phone" className="mt-1 text-base text-[#bbccd7]/70" />
-                  <span className="flex flex-col">
-                    <span className="label-xs">Phone</span>
+                <li className="flex items-start gap-4 border-t border-paper/10 py-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/10 bg-paper/[0.04] text-accent">
+                    <Icon name="phone" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/40">
+                      Phone
+                    </span>
                     <a
                       href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
-                      className="inline-block py-1.5 text-sm text-white/75 transition-colors hover:text-white"
+                      className="mt-0.5 inline-block py-1 text-sm text-paper/80 transition-colors hover:text-accent"
                     >
                       {profile.phone}
                     </a>
                   </span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Icon name="pin" className="mt-1 text-base text-[#bbccd7]/70" />
-                  <span className="flex flex-col">
-                    <span className="label-xs">Location</span>
-                    <span className="text-sm text-white/75">{profile.location}</span>
+                <li className="flex items-start gap-4 border-y border-paper/10 py-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/10 bg-paper/[0.04] text-accent">
+                    <Icon name="pin" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/40">
+                      Location
+                    </span>
+                    <span className="mt-0.5 py-1 text-sm text-paper/80">{profile.location}</span>
                   </span>
                 </li>
               </ul>
             </div>
 
-            <div className="surface rounded-3xl p-6 sm:p-8">
-              <h3 className="text-lg font-semibold tracking-tight text-white">Find me online</h3>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-[2rem] border border-paper/10 bg-paper/[0.035] p-6 sm:p-8">
+              <p className="label-xs">Elsewhere</p>
+              <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] text-paper sm:text-3xl">
+                Find me online
+              </h3>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {socials.map((social) => (
                   <li key={social.label}>
                     <a
                       href={social.href}
                       target={social.href.startsWith('mailto') ? undefined : '_blank'}
                       rel={social.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 transition-colors duration-300 hover:border-white/35 hover:bg-white/[0.05]"
+                      className="flex min-h-[62px] items-center gap-3 rounded-2xl border border-paper/10 bg-paper/[0.03] px-4 py-3 transition-colors duration-300 hover:border-accent/60 hover:bg-paper/[0.07]"
                     >
-                      <Icon name={social.icon} className="text-lg text-[#bbccd7]/80" />
-                      <span className="flex flex-col">
-                        <span className="text-sm font-medium text-white/85">{social.label}</span>
-                        <span className="truncate text-[11px] text-white/40">{social.handle}</span>
+                      <Icon name={social.icon} className="text-lg text-accent" />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-sm font-medium text-paper/90">{social.label}</span>
+                        <span className="truncate text-[11px] text-paper/45">{social.handle}</span>
                       </span>
                     </a>
                   </li>
@@ -352,7 +401,7 @@ export default function Contact() {
               <a
                 href={profile.resume}
                 download={profile.resumeFileName}
-                className="mt-5 inline-flex items-center gap-2 py-2 text-xs uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-white"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-accent transition-colors hover:text-paper"
               >
                 <Icon name="download" /> Download resume (PDF)
               </a>

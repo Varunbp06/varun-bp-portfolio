@@ -1,30 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import type { Project } from '../../data/types';
 import { archiveProjects, featuredProjects } from '../../data/projects';
 import { useBodyScrollLock, useMediaQuery, useMounted } from '../../lib/hooks';
 import { cn, prefersReducedMotion } from '../../lib/utils';
-import { createPortal } from 'react-dom';
 import FadeIn from '../ui/FadeIn';
 import Icon from '../ui/SocialIcon';
 import ProjectButton from '../ui/ProjectButton';
 import SectionHeading from '../ui/SectionHeading';
 import ProjectVisual from './ProjectVisual';
 
-function TechChips({ tech, limit }: { tech: string[]; limit?: number }) {
+function TechChips({
+  tech,
+  limit,
+  tone = 'dark',
+}: {
+  tech: string[];
+  limit?: number;
+  tone?: 'dark' | 'paper';
+}) {
   const shown = limit ? tech.slice(0, limit) : tech;
+  const onPaper = tone === 'paper';
+
   return (
     <ul className="flex flex-wrap gap-1.5">
       {shown.map((item) => (
         <li
           key={item}
-          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/50"
+          className={cn(
+            'rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em]',
+            onPaper
+              ? 'border-ink/10 bg-paper text-ink/55'
+              : 'border-paper/[0.12] bg-paper/[0.04] text-paper/55',
+          )}
         >
           {item}
         </li>
       ))}
       {limit && tech.length > limit ? (
-        <li className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/35">
+        <li
+          className={cn(
+            'rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em]',
+            onPaper
+              ? 'border-ink/10 text-ink/40'
+              : 'border-paper/10 text-paper/35',
+          )}
+        >
           +{tech.length - limit}
         </li>
       ) : null}
@@ -53,15 +75,15 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="absolute inset-0 bg-black/80" aria-hidden="true" />
-      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-white/12 bg-[#0f0f0f]">
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 p-6">
-          <div>
+      <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" aria-hidden="true" />
+      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] border border-ink/10 bg-paper text-ink shadow-[0_35px_90px_-25px_rgba(0,0,0,0.6)]">
+        <div className="flex items-start justify-between gap-4 border-b border-ink/10 p-6 sm:p-8">
+          <div className="min-w-0">
             <p className="label-xs">{project.category}</p>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-3xl">
               {project.title}
             </h3>
-            <p className="mt-1 text-sm text-white/50">
+            <p className="mt-2 text-sm text-ink/55">
               {project.tagline} · {project.year}
             </p>
           </div>
@@ -70,28 +92,32 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             onClick={onClose}
             autoFocus
             aria-label="Close project details"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/40 hover:text-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink/65 transition-colors hover:border-brand hover:bg-brand hover:text-paper"
           >
             <Icon name="close" />
           </button>
         </div>
 
-        <div className="flex flex-col gap-6 p-6">
-          <p className="text-sm leading-relaxed text-white/70 sm:text-base">
+        <div className="flex flex-col gap-7 p-6 sm:p-8">
+          <p className="text-[15px] leading-relaxed text-ink/75 sm:text-base">
             {project.description}
           </p>
 
           {project.origin ? (
-            <p className="text-sm font-medium text-white/70">{project.origin}</p>
+            <p className="rounded-2xl border border-ink/10 bg-paper-deep px-4 py-3 text-sm font-medium text-ink/70">
+              {project.origin}
+            </p>
           ) : null}
 
           {project.changes && project.changes.length > 0 ? (
             <div>
-              <p className="label-xs mb-3">What I changed</p>
-              <ul className="flex flex-col gap-2">
+              <p className="label-xs">What I changed</p>
+              <ul className="mt-3 flex flex-col gap-2.5">
                 {project.changes.map((change) => (
-                  <li key={change.commit} className="flex items-start gap-2 text-sm text-white/60">
-                    <code className="shrink-0 font-mono text-xs text-[#bbccd7]/70">{change.commit}</code>
+                  <li key={change.commit} className="flex items-start gap-3 text-sm text-ink/70">
+                    <code className="shrink-0 rounded bg-ink/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-brand">
+                      {change.commit}
+                    </code>
                     <span>{change.text}</span>
                   </li>
                 ))}
@@ -100,11 +126,11 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           ) : null}
 
           <div>
-            <p className="label-xs mb-3">Engineering highlights</p>
-            <ul className="flex flex-col gap-2">
+            <p className="label-xs">Engineering highlights</p>
+            <ul className="mt-3 flex flex-col gap-2.5">
               {project.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-white/60">
-                  <Icon name="check" className="mt-1 shrink-0 text-emerald-400/80" />
+                <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-ink/70">
+                  <Icon name="check" className="mt-1 shrink-0 text-brand" />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -112,14 +138,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div>
-            <p className="label-xs mb-3">Architecture</p>
-            <ol className="flex flex-wrap gap-2">
+            <p className="label-xs">Architecture</p>
+            <ol className="mt-3 flex flex-wrap gap-2">
               {project.flow.map((step, index) => (
                 <li
                   key={step}
-                  className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-white/55"
+                  className="flex items-center gap-2 rounded-full border border-ink/10 bg-paper-raised px-3 py-1.5 text-[11px] text-ink/65"
                 >
-                  <span className="text-white/30">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="font-mono text-[10px] text-ink/35">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   {step}
                 </li>
               ))}
@@ -127,19 +155,25 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div>
-            <p className="label-xs mb-3">Stack</p>
-            <TechChips tech={project.tech} />
+            <p className="label-xs">Stack</p>
+            <div className="mt-3">
+              <TechChips tech={project.tech} tone="paper" />
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-1">
-            {project.github ? <ProjectButton href={project.github}>GitHub</ProjectButton> : null}
+          <div className="flex flex-wrap items-center gap-3 border-t border-ink/10 pt-6">
+            {project.github ? (
+              <ProjectButton href={project.github} tone="paper">
+                GitHub
+              </ProjectButton>
+            ) : null}
             {project.live ? (
-              <ProjectButton href={project.live}>
+              <ProjectButton href={project.live} tone="paper">
                 Live demo <Icon name="external" className="text-xs" />
               </ProjectButton>
             ) : null}
             {project.repoNote ? (
-              <span className="inline-flex items-center rounded-full border border-white/10 px-5 py-2.5 text-xs uppercase tracking-[0.16em] text-white/35">
+              <span className="inline-flex min-h-[42px] items-center rounded-full border border-ink/10 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-ink/40">
                 {project.repoNote}
               </span>
             ) : null}
@@ -155,63 +189,77 @@ interface CardProps {
   project: Project;
   index: number;
   total: number;
-  isDesktop: boolean;
+  stackDesktop: boolean;
   onOpen: (project: Project) => void;
 }
 
-function StackedCard({ project, index, total, isDesktop, onOpen }: CardProps) {
+function StackedCard({ project, index, total, stackDesktop, onOpen }: CardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'start start'],
   });
   const targetScale = 1 - (total - 1 - index) * 0.03;
-  const scale = useTransform(scrollYProgress, [0, 1], [1, isDesktop ? targetScale : 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, stackDesktop ? targetScale : 1]);
 
   return (
     <div
       ref={containerRef}
-      className="relative flex items-center justify-center lg:sticky lg:top-0 lg:h-[85vh]"
+      className={cn(
+        'relative flex items-center justify-center',
+        stackDesktop && 'lg:sticky lg:top-0 lg:h-[96vh]',
+      )}
     >
       <motion.article
-        style={{ scale, top: isDesktop ? index * 28 : 0 }}
-        className={cn(
-          'relative w-full max-w-[1400px] overflow-hidden rounded-[28px] border-2 border-white/10 bg-[#0f0f0f]',
-          'lg:h-[76vh] lg:min-h-[560px] lg:rounded-[48px]',
-        )}
+        style={{ scale, top: stackDesktop ? index * 24 : 0 }}
+        className="relative w-full max-w-[1400px] overflow-hidden rounded-[1.75rem] border border-paper/[0.12] bg-night-soft lg:min-h-[600px] lg:rounded-[2.25rem]"
       >
-        <div className="grid h-full gap-6 p-6 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:p-10">
+        <div className="grid h-full gap-7 p-6 sm:p-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-9 lg:p-10 xl:gap-12 xl:p-12">
           <div className="flex min-h-0 flex-col gap-4 lg:justify-center">
-            <div className="flex items-center gap-4">
-              <span className="text-5xl font-extrabold leading-none tracking-tighter text-white/15 sm:text-6xl">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <p className="label-xs">{project.category}</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/35">
-                  {project.year} · {project.status}
-                </p>
+            <div className="flex items-center justify-between gap-4 border-b border-paper/10 pb-4">
+              <div className="flex items-center gap-4">
+                <span className="font-display text-4xl font-bold leading-none tracking-[-0.05em] text-paper/[0.18] sm:text-5xl">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <p className="label-xs text-paper">{project.category}</p>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/40">
+                    {project.year} · {project.status}
+                  </p>
+                </div>
               </div>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             </div>
 
-            <h3 className="text-3xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-4xl xl:text-5xl">
-              {project.title}
-            </h3>
-            <p className="text-sm font-medium text-[#bbccd7]/80">{project.tagline}</p>
+            <div>
+              <h3 className="font-display text-3xl font-bold leading-[0.95] tracking-[-0.045em] text-paper sm:text-4xl xl:text-5xl">
+                {project.title}
+              </h3>
+              <p className="mt-2.5 text-sm font-medium text-accent sm:text-base">
+                {project.tagline}
+              </p>
+            </div>
+
             {project.origin ? (
-              <p className="text-xs font-medium text-white/65">{project.origin}</p>
+              <p className="text-xs font-medium text-paper/55">{project.origin}</p>
             ) : null}
-            <p className="max-w-xl text-sm leading-relaxed text-white/55">
+
+            <p className="max-w-xl text-sm leading-relaxed text-paper/65">
               {project.description}
             </p>
 
             {project.changes && project.changes.length > 0 ? (
               <div>
-                <p className="label-xs mb-2">What I changed</p>
-                <ul className="flex flex-col gap-1.5">
-                  {project.changes.slice(0, 3).map((change) => (
-                    <li key={change.commit} className="flex items-start gap-2 text-xs leading-snug text-white/55">
-                      <code className="shrink-0 font-mono text-[11px] text-[#bbccd7]/70">{change.commit}</code>
+                <p className="label-xs text-paper">What I changed</p>
+                <ul className="mt-2.5 flex flex-col gap-1.5">
+                  {project.changes.slice(0, 2).map((change) => (
+                    <li
+                      key={change.commit}
+                      className="flex items-start gap-2 text-xs leading-snug text-paper/[0.62]"
+                    >
+                      <code className="shrink-0 font-mono text-[10px] text-accent/90">
+                        {change.commit}
+                      </code>
                       <span>{change.text}</span>
                     </li>
                   ))}
@@ -221,7 +269,7 @@ function StackedCard({ project, index, total, isDesktop, onOpen }: CardProps) {
 
             <TechChips tech={project.tech} limit={7} />
 
-            <div className="mt-2 flex flex-wrap items-center gap-3">
+            <div className="mt-1 flex flex-wrap items-center gap-2.5">
               {project.github ? (
                 <ProjectButton href={project.github} ariaLabel={`${project.title} on GitHub`}>
                   <Icon name="github" className="text-sm" /> GitHub
@@ -239,7 +287,7 @@ function StackedCard({ project, index, total, isDesktop, onOpen }: CardProps) {
           </div>
 
           <div className="min-h-0 lg:h-full">
-            <div className="h-[240px] sm:h-[300px] lg:h-full">
+            <div className="h-[240px] sm:h-[300px] lg:h-full lg:min-h-[340px]">
               <ProjectVisual project={project} />
             </div>
           </div>
@@ -257,71 +305,95 @@ export default function Projects() {
   const stackDesktop = isDesktop && !reduce;
 
   return (
-    <section id="projects" className="relative px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-      <div className="mx-auto max-w-[1400px]">
+    <section
+      id="projects"
+      className="relative overflow-hidden bg-night px-4 py-24 text-paper sm:px-6 lg:px-10 lg:py-32"
+    >
+      <div
+        className="pointer-events-none absolute -left-52 top-24 h-[30rem] w-[30rem] rounded-full bg-brand/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute right-0 top-0 h-full w-px bg-paper/[0.06]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-[1400px]">
         <SectionHeading
-          eyebrow="Selected work"
+          theme="ink"
+          eyebrow="04 / Selected work"
           title={
             <>
-              Featured projects<span className="text-white/25">.</span>
+              Featured projects<span className="text-accent">.</span>
             </>
           }
           subtitle="Three open-source AI projects I run, secure and ship. Each card shows the original project, its licence and what I changed."
         />
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-[1400px] flex-col gap-6 lg:gap-0">
+      <div className="relative mx-auto mt-12 flex max-w-[1400px] flex-col gap-6 lg:gap-0">
         {featuredProjects.map((project, index) => (
           <StackedCard
             key={project.id}
             project={project}
             index={index}
             total={featuredProjects.length}
-            isDesktop={stackDesktop}
+            stackDesktop={stackDesktop}
             onOpen={setOpenProject}
           />
         ))}
       </div>
 
       {/* ---------------- Archive ---------------- */}
-      <div className="mx-auto mt-24 max-w-[1400px]">
+      <div className="relative mx-auto mt-24 max-w-[1400px]">
         <SectionHeading
-          eyebrow="More work"
+          theme="ink"
+          eyebrow="Also in the archive"
           title={
             <>
-              Other projects<span className="text-white/25">.</span>
+              Other projects<span className="text-accent">.</span>
             </>
           }
           subtitle="Earlier full-stack builds and college research — kept here rather than folded into the featured set."
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-12 border-b border-paper/[0.12] lg:grid-cols-2">
           {archiveProjects.map((project, index) => (
             <FadeIn
               key={project.id}
-              delay={(index % 3) * 0.05}
-              className="surface surface-hover flex flex-col gap-3 rounded-3xl p-6"
+              delay={(index % 2) * 0.05}
+              className="flex flex-col gap-4 border-t border-paper/[0.12] py-7"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="label-xs">{project.category}</span>
-                <span className="text-[11px] uppercase tracking-[0.18em] text-white/30">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex min-w-0 gap-3 sm:gap-4">
+                  <span className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-paper/30">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="label-xs text-paper">{project.category}</p>
+                    <h3 className="mt-2 font-display text-xl font-semibold leading-tight tracking-[-0.03em] text-paper sm:text-2xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-paper/55">{project.tagline}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-paper/35">
                   {project.year}
                 </span>
               </div>
-              <h3 className="text-lg font-semibold leading-tight tracking-tight text-white">
-                {project.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-white/50">{project.tagline}</p>
-              <TechChips tech={project.tech} limit={4} />
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-                <ProjectButton onClick={() => setOpenProject(project)}>
-                  Details
-                </ProjectButton>
-                {project.repoNote ? (
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-white/30">
-                    {project.repoNote}
-                  </span>
-                ) : null}
+
+              <div className="flex flex-col gap-4 sm:pl-8">
+                <TechChips tech={project.tech} limit={4} />
+                <div className="flex flex-wrap items-center gap-3">
+                  <ProjectButton onClick={() => setOpenProject(project)}>
+                    Details <Icon name="arrow-right" className="text-xs" />
+                  </ProjectButton>
+                  {project.repoNote ? (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/35">
+                      {project.repoNote}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             </FadeIn>
           ))}

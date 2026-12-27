@@ -1,4 +1,4 @@
-import type { Capability } from './types';
+import type { Capability, CapabilityDoor } from './types';
 
 /**
  * Capabilities — current role focus plus the engineering work demonstrated
@@ -60,5 +60,47 @@ export const capabilities: Capability[] = [
     description:
       'Deploying project applications with Vercel, configuring environment variables and preview deployments, and using Docker for backend services.',
     tags: ['Vercel', 'Docker', 'CI/CD', 'Environment config', 'Preview deployments'],
+  },
+];
+
+/**
+ * Five interactive "doors" that organise the eight capability records above.
+ * Every capability number appears at least once; nothing is dropped.
+ */
+export const capabilityDoors: CapabilityDoor[] = [
+  {
+    id: 'erpnext-frappe',
+    number: '01',
+    title: 'ERPNext & Frappe',
+    kicker: 'Business systems',
+    capabilityNumbers: ['01'],
+  },
+  {
+    id: 'web-development',
+    number: '02',
+    title: 'Web Development',
+    kicker: 'Interfaces that ship',
+    capabilityNumbers: ['03', '08'],
+  },
+  {
+    id: 'wordpress',
+    number: '03',
+    title: 'WordPress & Web Management',
+    kicker: 'Always-on web presence',
+    capabilityNumbers: ['02'],
+  },
+  {
+    id: 'python-backend',
+    number: '04',
+    title: 'Python & Backend',
+    kicker: 'APIs, RAG & ML',
+    capabilityNumbers: ['04', '06', '07'],
+  },
+  {
+    id: 'ai-agents',
+    number: '05',
+    title: 'AI Agents & Automation',
+    kicker: 'Agentic workflows',
+    capabilityNumbers: ['05', '06'],
   },
 ];

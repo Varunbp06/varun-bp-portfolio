@@ -34,7 +34,7 @@ export default function ScrollToTop() {
             : 'smooth',
         })
       }
-      className={`fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#0f0f0f]/95 text-[#bbccd7] transition-all duration-300 ease-editorial hover:border-white/40 hover:text-white sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-night text-paper shadow-[0_10px_30px_-14px_rgba(16,26,23,0.8)] transition-all duration-300 ease-editorial hover:bg-brand sm:bottom-8 sm:right-8 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

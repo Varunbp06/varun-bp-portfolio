@@ -4,7 +4,7 @@
 
 /* ============================================================
    Varun B P — Portfolio design system
-   Ink #0C0C0C base · Kanit typography · light blue-gray text.
+   Warm paper · deep ink · emerald brand · editorial typography.
    ============================================================ */
 
 *,
@@ -23,75 +23,68 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #0c0c0c;
-  color: #e8edf2;
-  font-family: 'Kanit', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-weight: 300;
+  background-color: #f4f1e8;
+  color: #17211d;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 400;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(187, 204, 215, 0.28);
-  color: #fff;
+  background: #0e5a4a;
+  color: #fbf9f3;
 }
 
 /* Keep anchored sections clear of the fixed navigation bar. */
 section[id],
 footer[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 88px;
 }
 
 /* ---------------- Typography helpers ---------------- */
 
-.text-gradient-hero {
-  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.text-gradient-soft {
-  background: linear-gradient(180deg, #ffffff 0%, #9aa6b2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
 .label-xs {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: #7d8794;
+  color: inherit;
+  opacity: 0.62;
+}
+
+.display-title {
+  font-family: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
 }
 
 /* ---------------- Surfaces ---------------- */
 
 .surface {
-  background-color: #0f0f0f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #fbf9f3;
+  border: 1px solid rgba(23, 33, 29, 0.12);
 }
 
 .surface-hover {
   transition:
-    border-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
-    transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
-    background-color 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.surface-hover:hover {
-  border-color: rgba(187, 204, 215, 0.28);
+.paper-grid {
+  background-image: linear-gradient(to right, rgba(23, 33, 29, 0.07) 1px, transparent 1px);
+  background-size: 25% 100%;
 }
 
-/* Subtle film grain / vignette used behind hero + sections */
-.ink-vignette {
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(187, 204, 215, 0.09) 0%, transparent 60%),
-    radial-gradient(90% 60% at 50% 110%, rgba(120, 150, 175, 0.05) 0%, transparent 65%);
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 33, 29, 0.14) 0.55px, transparent 0.55px);
+  background-size: 7px 7px;
 }
 
 /* ---------------- Motion-safe helpers ---------------- */
@@ -166,7 +159,7 @@ footer[id] {
 /* ---------------- Accessibility ---------------- */
 
 :focus-visible {
-  outline: 2px solid #bbccd7;
+  outline: 2px solid #0e5a4a;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -178,8 +171,8 @@ footer[id] {
   z-index: 100;
   padding: 0.75rem 1.25rem;
   border-radius: 9999px;
-  background: #bbccd7;
-  color: #0c0c0c;
+  background: #0e5a4a;
+  color: #fbf9f3;
   font-weight: 600;
   transition: top 0.2s ease-out;
 }
@@ -196,17 +189,17 @@ footer[id] {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c0c0c;
+  background: #f4f1e8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(187, 204, 215, 0.22);
+  background: rgba(23, 33, 29, 0.24);
   border-radius: 9999px;
-  border: 2px solid #0c0c0c;
+  border: 2px solid #f4f1e8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(187, 204, 215, 0.4);
+  background: rgba(14, 90, 74, 0.55);
 }
 
 /* ---------------- Reduced motion ----------------

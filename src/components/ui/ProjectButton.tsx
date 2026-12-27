@@ -9,10 +9,12 @@ interface ProjectButtonProps {
   /** Rendered as a disabled-looking row when a project has no public link. */
   muted?: boolean;
   ariaLabel?: string;
+  /** Surface the button sits on. */
+  tone?: 'dark' | 'paper';
 }
 
 /**
- * Ghost / outline pill used for GitHub + live-demo actions. Never rendered
+ * Outline pill used for GitHub, live-demo and detail actions. Never rendered
  * with a placeholder destination — callers pass only verified URLs.
  */
 export default function ProjectButton({
@@ -22,13 +24,20 @@ export default function ProjectButton({
   className,
   muted = false,
   ariaLabel,
+  tone = 'dark',
 }: ProjectButtonProps) {
+  const onPaper = tone === 'paper';
+
   const classes = cn(
-    'inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em]',
-    'transition-colors duration-300 ease-editorial',
+    'inline-flex min-h-[42px] items-center gap-2 rounded-full border px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em]',
+    'transition-all duration-300 ease-editorial active:translate-y-px',
     muted
-      ? 'border-white/10 text-white/40'
-      : 'border-white/25 text-[#dbe3ea] hover:border-white/60 hover:bg-white/10 hover:text-white',
+      ? onPaper
+        ? 'border-ink/10 text-ink/35'
+        : 'border-paper/10 text-paper/35'
+      : onPaper
+        ? 'border-ink/20 text-ink/75 hover:border-brand hover:bg-brand hover:text-paper'
+        : 'border-paper/20 text-paper/85 hover:border-paper/55 hover:bg-paper/10 hover:text-paper',
     className,
   );
 

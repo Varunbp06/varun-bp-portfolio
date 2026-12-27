@@ -44,7 +44,7 @@ export default function App() {
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <ScrollToTop />
 
-      <div id="top" className="relative overflow-x-clip bg-[#0C0C0C]">
+      <div id="top" className="relative overflow-x-clip bg-paper">
         <main id="main">
           <Hero />
           <About />

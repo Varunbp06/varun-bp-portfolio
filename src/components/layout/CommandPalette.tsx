@@ -137,15 +137,15 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
+      <div className="absolute inset-0 bg-night/70 backdrop-blur-sm" aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/12 bg-[#0f0f0f] shadow-2xl"
+        className="relative w-full max-w-xl overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper-raised text-ink shadow-[0_35px_90px_-25px_rgba(16,26,23,0.55)]"
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-          <Icon name="search" className="text-base text-white/40" />
+        <div className="flex items-center gap-3 border-b border-ink/10 px-4 py-3.5">
+          <Icon name="search" className="text-base text-ink/45" />
           <input
             ref={inputRef}
             value={query}
@@ -155,40 +155,51 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             }}
             placeholder="Jump to a section or link…"
             aria-label="Search commands"
-            className="w-full bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
+            className="w-full bg-transparent text-sm text-ink placeholder:text-ink/35 focus:outline-none"
           />
-          <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-white/40">
+          <kbd className="rounded border border-ink/15 px-1.5 py-0.5 font-mono text-[10px] text-ink/45">
             Esc
           </kbd>
         </div>
         <ul role="listbox" aria-label="Commands" className="max-h-[52vh] overflow-y-auto p-2">
           {results.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-white/45">No matches</li>
+            <li className="px-3 py-6 text-center text-sm text-ink/50">No matches</li>
           ) : (
-            results.map((command, position) => (
-              <li key={command.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={position === index}
-                  onMouseEnter={() => setIndex(position)}
-                  onClick={() => {
-                    onClose();
-                    command.run();
-                  }}
-                  className={cn(
-                    'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors duration-200',
-                    position === index ? 'bg-white/10 text-white' : 'text-white/70',
-                  )}
-                >
-                  <Icon name={command.icon} className="text-base text-white/50" />
-                  <span className="flex-1 text-sm font-medium">{command.label}</span>
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-white/35">
-                    {command.hint}
-                  </span>
-                </button>
-              </li>
-            ))
+            results.map((command, position) => {
+              const active = position === index;
+              return (
+                <li key={command.id}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onMouseEnter={() => setIndex(position)}
+                    onClick={() => {
+                      onClose();
+                      command.run();
+                    }}
+                    className={cn(
+                      'flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors duration-200',
+                      active ? 'bg-brand text-paper' : 'text-ink/75 hover:bg-ink/[0.05]',
+                    )}
+                  >
+                    <Icon
+                      name={command.icon}
+                      className={cn('text-base', active ? 'text-paper/80' : 'text-ink/45')}
+                    />
+                    <span className="flex-1 text-sm font-medium">{command.label}</span>
+                    <span
+                      className={cn(
+                        'hidden font-mono text-[10px] uppercase tracking-[0.12em] sm:block',
+                        active ? 'text-paper/65' : 'text-ink/40',
+                      )}
+                    >
+                      {command.hint}
+                    </span>
+                  </button>
+                </li>
+              );
+            })
           )}
         </ul>
       </div>
