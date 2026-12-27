@@ -129,6 +129,10 @@ export interface Project {
   status: string;
   /** Present for college/archive work with no public repo. */
   repoNote?: string;
+  /** Upstream project this work is built on, with its licence. */
+  origin?: string;
+  /** Changes Varun made on top of the upstream project. */
+  changes?: { commit: string; text: string }[];
 }
 
 export interface Language {

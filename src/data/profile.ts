@@ -26,8 +26,8 @@ export const profile: Profile = {
   github: 'https://github.com/Varunbp06',
   githubHandle: 'github.com/Varunbp06',
   photo: '/varun-bp.jpg',
-  resume: '/Varun_B_P_Fresher_Resume.pdf',
-  resumeFileName: 'Varun_B_P_Fresher_Resume.pdf',
+  resume: '/Varun_BP_Software_Engineer.pdf',
+  resumeFileName: 'Varun_BP_Software_Engineer.pdf',
   summary:
     'Software Engineer at CRE Spacez India in Bengaluru, working with ERPNext, Frappe, WordPress and web management. I hold a B.E. in Artificial Intelligence & Data Science from VTU and have hands-on project experience building full-stack web applications, REST APIs and AI-powered platforms. I work with Python, JavaScript, SQL and React.js, with a personal interest in Agentic AI, Prompt Engineering and practical automation.',
   summaryDeep:

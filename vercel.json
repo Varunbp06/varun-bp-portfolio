@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/Varun_B_P_Fresher_Resume.pdf", "destination": "/Varun_BP_Software_Engineer.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

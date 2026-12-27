@@ -5,7 +5,6 @@ import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
 import ProgressBar from './components/layout/ProgressBar';
 import ScrollToTop from './components/layout/ScrollToTop';
-import Marquee from './components/ui/Marquee';
 import About from './components/sections/About';
 import Achievements from './components/sections/Achievements';
 import Capabilities from './components/sections/Capabilities';
@@ -48,7 +47,6 @@ export default function App() {
       <div id="top" className="relative overflow-x-clip bg-[#0C0C0C]">
         <main id="main">
           <Hero />
-          <Marquee />
           <About />
           <Experience />
           <Capabilities />
