@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { heroFacts, profile } from '../../data/profile';
+import { profile } from '../../data/profile';
 import { EASE } from '../../lib/motion';
 import { prefersReducedMotion } from '../../lib/utils';
 import ContactButton from '../ui/ContactButton';
@@ -8,7 +8,10 @@ import Icon from '../ui/SocialIcon';
 import Magnet from '../ui/Magnet';
 
 const firstNameLine = "Hi, I'm";
-const firstSentence = `${profile.summary.split('. ')[0]}.`;
+// Keep the employer named once above the fold (in the status badge). The
+// hero sentence focuses on the work instead of repeating the employer.
+const firstSentence =
+  'I build practical web systems with ERPNext, Frappe and WordPress, and explore Agentic AI through shipped projects.';
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -154,21 +157,6 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
-            className="flex flex-wrap gap-2 pt-1"
-          >
-            {heroFacts.map((fact) => (
-              <li
-                key={fact}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-white/45"
-              >
-                {fact}
-              </li>
-            ))}
-          </motion.ul>
         </div>
 
         {/* ---------------- Magnetic portrait ---------------- */}
