@@ -32,6 +32,7 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
 
   /**
    * Direct email fallback. Carries whatever the visitor already typed so a
@@ -58,14 +59,22 @@ export default function Contact() {
     event.preventDefault();
     if (form.botcheck) return; // honeypot: silently drop bots
 
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setStatus({ type: 'error', text: 'Please fill in your name, email and message.' });
+    // PRT-12: mark each invalid field and move focus to the first error.
+    const nextErrors: { name?: string; email?: string; message?: string } = {};
+    if (!form.name.trim()) nextErrors.name = 'Please enter your name.';
+    if (!form.email.trim()) nextErrors.email = 'Please enter your email address.';
+    else if (!EMAIL_RE.test(form.email)) nextErrors.email = 'That email address does not look valid.';
+    if (!form.message.trim()) nextErrors.message = 'Please enter a message.';
+    setErrors(nextErrors);
+    const firstInvalid = (['name', 'email', 'message'] as const).find((key) => nextErrors[key]);
+    if (firstInvalid) {
+      setStatus({ type: 'error', text: 'Please fix the highlighted fields.' });
+      window.requestAnimationFrame(() => {
+        document.getElementById(`contact-${firstInvalid}`)?.focus();
+      });
       return;
     }
-    if (!EMAIL_RE.test(form.email)) {
-      setStatus({ type: 'error', text: 'That email address does not look valid.' });
-      return;
-    }
+    setErrors({});
 
     setSending(true);
     setStatus(null);
@@ -177,12 +186,22 @@ export default function Contact() {
                     id="contact-name"
                     name="name"
                     value={form.name}
-                    onChange={(event) => setForm({ ...form, name: event.target.value })}
+                    onChange={(event) => {
+                      setForm({ ...form, name: event.target.value });
+                      if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                    }}
                     placeholder="Your name"
                     autoComplete="name"
                     required
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className={fieldClass}
                   />
+                  {errors.name ? (
+                    <p id="contact-name-error" role="alert" className="text-xs text-rose-300">
+                      {errors.name}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-email" className="label-xs">
@@ -193,12 +212,22 @@ export default function Contact() {
                     name="email"
                     type="email"
                     value={form.email}
-                    onChange={(event) => setForm({ ...form, email: event.target.value })}
+                    onChange={(event) => {
+                      setForm({ ...form, email: event.target.value });
+                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
                     placeholder="you@company.com"
                     autoComplete="email"
                     required
+                    aria-invalid={errors.email ? true : undefined}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     className={fieldClass}
                   />
+                  {errors.email ? (
+                    <p id="contact-email-error" role="alert" className="text-xs text-rose-300">
+                      {errors.email}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="flex flex-col gap-2">
@@ -210,11 +239,21 @@ export default function Contact() {
                   name="message"
                   rows={6}
                   value={form.message}
-                  onChange={(event) => setForm({ ...form, message: event.target.value })}
+                  onChange={(event) => {
+                    setForm({ ...form, message: event.target.value });
+                    if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                  }}
                   placeholder="What are you building, and how can I help?"
                   required
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className={fieldClass}
                 />
+                {errors.message ? (
+                  <p id="contact-message-error" role="alert" className="text-xs text-rose-300">
+                    {errors.message}
+                  </p>
+                ) : null}
               </div>
 
               {status ? (
